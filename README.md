@@ -1,7 +1,10 @@
 # 🌿 Spice Route — Premium Regional Indian Snacks
 
 > **IILM University | AI Marketing Course (AIMC) | Academic Project Submission**
-> **Deadline:** 21st April 2026
+
+**[Explore the live storefront](https://spiceroute-5bmi393b.manus.space/)**
+
+Browse eight regional snacks, compare ingredients and allergens, and try the product recommendations. The hosted demo and the code in this repository are separate versions of the course project.
 
 ---
 
