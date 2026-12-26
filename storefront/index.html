@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-IN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spice Route · A snack atlas of India</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}
@@ -38,9 +38,78 @@ dialog::backdrop{background:#1a0a00aa}.details{padding:26px;display:grid;gap:18p
 .step{gap:12px}.step button{font-size:20px;border:1px solid #bca584;border-radius:50%;width:38px;height:38px}
 #alert{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);border-radius:40px;background:#351d12;color:white;max-width:94vw;text-align:center;width:max-content}#alert:not(:empty){padding:13px 24px}
 @media(max-width:950px){#grid{grid-template-columns:1fr 1fr;gap:32px 4vw}.tools{align-items:start;flex-direction:column}.seal{top:2%}.copy p{max-width:30ch}.tools .line{justify-content:start}main{padding:45px 5vw}}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.copy{padding:42px 6vw 50px}.copy p{max-width:38ch}.feature{min-height:0;aspect-ratio:1.2}.seal{left:82%;top:auto;bottom:calc(83.333vw - 52px)}nav>a,nav>button:first-of-type{display:none}header{padding:14px 5vw}.btn{padding:12px 17px}h1{font-size:clamp(42px,14.4vw,98px)}.tools .line>*{width:100%}.tools .line{gap:8px;width:100%}.display{font-size:23px}.tags button{font-size:14px;padding:8px 12px}small{font-size:11px}.line{gap:8px}.add{font-size:14px}.price{font-size:16px}.details{padding:22px}.caption{padding-bottom:18px}footer{padding:34px 6vw}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.copy{padding:42px 6vw 50px}.copy p{max-width:38ch}.feature{min-height:0;aspect-ratio:1.2}.seal{left:82%;top:auto;bottom:calc(83.333vw - 52px)}nav>a,nav>button:first-of-type{display:none}header{padding:14px 5vw}.btn{padding:12px 17px}h1{font-size:clamp(42px,14.4vw,98px)}.tools .line>*{width:100%}.tools .line{gap:8px;width:100%}.display{font-size:23px}.tags button{font-size:14px;padding:8px 12px}small{font-size:11px}.line{gap:8px}.add{font-size:14px}.price{font-size:16px}.details{padding:22px}.caption{padding-bottom:18px;gap:5px}.caption .round{width:36px;height:36px;font-size:17px}#spot{font-size:18px}.hero .copy .line{padding-right:44px}.copy .line .reelButton{width:100%;text-align:left}footer{padding:34px 6vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.crop img{transition:none}}
-</style>
+.still .seal,.still .ribbon{animation-play-state:paused!important}.shipping{margin:1.2rem 0;font-weight:bold;font-size:.94rem}.rail{height:7px;background:#e1d3ae;border-radius:12px;margin-top:10px;overflow:hidden}.rail i{display:block;background:#33603b;height:100%;transform:scaleX(var(--to));transform-origin:left}
+.receipt{display:block;width:76px;height:76px;margin-bottom:24px;color:#2b5e35}
+@media(prefers-reduced-motion:no-preference){
+.rail i{animation:pour .52s ease-out both}
+@keyframes pour{from{transform:scaleX(var(--from))}to{transform:scaleX(var(--to))}}
+.receipt path{stroke-dasharray:1;animation:traceLine .76s .15s ease-out both;stroke-dashoffset:1}
+.receipt circle{animation:pressSeal .45s ease-out both;transform-origin:center}
+@keyframes pressSeal{0%{transform:scale(1.35);opacity:0}75%{transform:scale(.93)}100%{transform:scale(1)}}
+#panel .line.rule{animation:arrive .43s both}
+#panel .line.rule:nth-child(4){animation-delay:.06s}
+#panel .line.rule:nth-child(5){animation-delay:.12s}
+.step,.shipping+.btn{animation:pressSeal .25s}
+#alert:not(:empty){animation:toast .32s ease-out both}
+@keyframes toast{from{opacity:0;translate:0 15px}}
+article .crop img{transition:transform .7s cubic-bezier(.18,.7,.18,1)}
+article:hover .crop img{transform:scale(1.06)}
+}
+</style><style>#film{position:fixed;inset:0;z-index:10000;background:#11120f;color:#ffda19;display:grid;place-items:center;isolation:isolate;overflow:hidden;cursor:pointer;animation:curtain 3.9s cubic-bezier(.55,.05,.32,1) both}
+#film[hidden]{display:none}#film *{box-sizing:border-box}#film button{position:absolute;bottom:max(24px,5vh);right:5vw;color:inherit;z-index:6;font:600 14px Arial;border:1px solid;border-radius:40px;padding:12px 21px;background:#10100e;cursor:pointer}
+#film:after{content:'';position:absolute;inset:auto 0 0;height:6px;background:currentColor;animation:durationLine 3.55s linear both;transform-origin:left}
+#film .slate{position:absolute;top:5vh;left:5vw;font:700 13px/1.3 monospace;letter-spacing:.12em;z-index:5}
+#film .scene{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+#film .type{position:absolute;z-index:3;font:800 clamp(58px,12.6vw,240px)/.9 Manrope,Arial,sans-serif;letter-spacing:-.085em;text-align:center;display:block;animation:reelName 3.9s both}
+#film .form{width:min(100vw,104vh);overflow:visible;animation:fold 3.9s both;transform-origin:center}
+#film .form ellipse{transform-box:view-box;transform-origin:center;animation:fan 2.35s cubic-bezier(.3,.73,.35,1) both}
+#film .sub{display:block;font:500 clamp(12px,1.3vw,23px)/1.4 monospace;letter-spacing:.1em;margin-top:2rem;text-transform:uppercase}
+#film .frame{position:absolute;inset:0;display:grid;place-items:center;background:#ffda19;color:#12130f;animation:shutter 3.9s both}
+#film .scene img{width:100%;height:100%;object-fit:cover;max-width:none;position:absolute;inset:0;animation:food 3.9s both;filter:brightness(.72)}
+#film .scene img:nth-child(2){animation:slice 3.9s both}
+#film .scene img:nth-child(3){animation:slice2 3.9s both}
+#film .flourish{width:110vw;height:85vh;position:absolute;inset:5vh -5vw;z-index:1;pointer-events:none}
+#film .flourish path{stroke-dasharray:1;stroke-dashoffset:1;animation:traceLine 2s ease-in-out both}
+#film.store{background:#852414;color:#fff3cf}#film.store .frame{background:#932812;color:#ffcf5b;z-index:2}
+#film.store .type{font:italic bold clamp(64px,14vw,255px)/.85 Georgia,serif;letter-spacing:-.075em;color:#fff2c7}
+#film .place{position:absolute;font:italic 700 clamp(46px,9.5vw,165px)/1 Georgia;color:#fff5dd;letter-spacing:-.05em;z-index:2;animation:city .87s both;text-align:center;text-shadow:0 3px 32px #211000b3}
+#film .floret{position:absolute;width:min(92vh,92vw);opacity:.23;animation:turn 6s linear infinite}
+.reelButton{font:600 14px/1.5 Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;padding:6px 0;color:inherit;cursor:pointer}
+#progress{position:fixed;top:0;left:0;background:#7156f5;height:4px;width:100%;transform-origin:left;transform:scaleX(0);z-index:45;pointer-events:none}
+@keyframes curtain{0%,88%{clip-path:inset(0)}100%{clip-path:inset(0 0 100%)}}
+@keyframes durationLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fold{0%{transform:scale(.3) rotate(-60deg)}45%{transform:scale(1.18) rotate(40deg)}65%,100%{transform:scale(4) rotate(120deg)}}
+@keyframes fan{from{transform:rotate(0deg) translateY(0)}to{transform:rotate(var(--a)) translateY(-75px)}}
+@keyframes shutter{0%,47%{clip-path:circle(0% at center)}65%,100%{clip-path:circle(100% at center)}}
+@keyframes reelName{0%,53%{opacity:0;transform:translateY(60px) scale(.82)}67%{opacity:1;transform:translateY(0)}100%{transform:scale(1.045)}}
+@keyframes food{from{transform:scale(1.15)}to{transform:scale(1)}}
+@keyframes slice{0%,15%{clip-path:inset(0 100% 0 0)}25%,100%{clip-path:inset(0)}}
+@keyframes slice2{0%,33%{clip-path:inset(0 0 100% 0)}43%,100%{clip-path:inset(0)}}
+@keyframes traceLine{to{stroke-dashoffset:0}}
+@keyframes city{0%{opacity:0;transform:translateY(25%)}25%,72%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-35%)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes arrive{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes zoomIn{from{opacity:.4;clip-path:inset(0 12% 0 12%)}to{opacity:1;clip-path:inset(0)}}
+@media(prefers-reduced-motion:no-preference){
+ .animate-in{animation:arrive .68s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--pause,0s)}
+ dialog[open]{animation:arrive .28s ease-out}
+ .poster img,.round,.solid,.btn,.logo svg,.meta svg,.row svg,.add{transition:transform .38s cubic-bezier(.23,1,.32,1),background .3s}
+ .tile:hover .poster img{transform:scale(1.06)}.tile:hover .meta svg,.row:hover svg{transform:translate(4px,-4px)}
+ .btn:hover,.solid:hover,.round:hover{transform:translateY(-3px)}.logo:hover svg{transform:rotate(72deg)}
+ .seal{animation:stamp 8s ease-in-out infinite alternate}
+ .hero .feature img.swap{animation:zoomIn .65s ease both}
+ .ribbon{animation:travel 5s linear infinite}
+ .palette button{transition:transform .25s}.palette button:hover{transform:scale(1.15)}
+ #story figure i{transform-origin:left;animation:durationLine .48s ease-out}
+ #film button:hover{background:#fff;color:#151515}
+}
+@keyframes travel{to{background-position:48px 0,48px 100%}}
+@keyframes stamp{from{transform:translateX(-50%) rotate(-12deg)}to{transform:translateX(-50%) rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}#film,.reelButton{display:none!important}}
+@media(max-width:540px){#film .type{font-size:15vw}#film .sub{letter-spacing:.03em;font-size:11px}.reelButton{font-size:13px}}
+</style></head><body>
 <header><a href="#" class="logo"><svg viewBox="0 0 60 60" aria-hidden="true"><g fill="currentColor"><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(0 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(36 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(72 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(108 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(144 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(180 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(216 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(252 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(288 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(324 30 30)"/></g><circle cx="30" cy="30" r="9" fill="#ffca50"/></svg>Spice Route</a>
 <nav><a href="#shop">Shop snacks</a><button data-do="quiz">Taste finder</button><button class="btn" data-do="bag" id="bag">Bag (0)</button></nav></header>
 <section class="hero"><div class="copy"><small>Regional Indian snacks</small><h1>India, one<br><em>bite</em> at&nbsp;a&nbsp;time.</h1><p>Black pepper from the Malabar coast. A kick of chilli from Vidarbha. Pick a place to start your snack box.</p><div class="line"><a class="btn" href="#shop">Shop all eight</a><button data-do="quiz"><u>Find my flavour</u></button></div></div>
@@ -173,8 +242,47 @@ function match(){
  detail(p,`${p.profile} · lowest price within ₹${max}`)
 }
 const total=()=>cart.reduce((sum,n,i)=>sum+n*catalog[i].price,0)
+let quote
+async function checkout(){
+ const snapshot=cart.join(',')
+ panel('<small>Demo checkout</small><h2 id="title">Checking prices…</h2>')
+ try{
+  const res=await fetch('/api/spice-route?qty='+snapshot)
+  const result=await res.json()
+  if(!res.ok||snapshot!==cart.join(',')||result.subtotal!==total())throw Error()
+  if(!dialog.open||$('title').textContent!=='Checking prices…')return
+  quote=result
+  panel(`<small>Simulation only</small><h2 id="title">Review your box</h2>`+
+  result.lines.map(x=>`<div class="line rule"><span>${x.qty} × ${catalog[x.id].name}</span>₹${x.total}</div>`).join('')+
+  `<div class="line rule">Delivery <span>${result.shipping?'₹'+result.shipping:'Free'}</span></div><b class="line">Total <span>₹${result.total}</span></b>
+  <p>No money or personal details are collected. This clears your demo bag.</p><label>Simulated payment<select id="pay"><option>Cash on delivery</option><option>UPI</option><option>Card</option></select></label><button class="btn" data-do="finish">Complete demo</button><button data-do="bag">Edit bag</button>`)
+ }catch{
+  if(dialog.open)panel('<small>Checkout</small><h2 id="title">Could not verify prices</h2><p>Your bag is saved. Reconnect and try again.</p><button class="btn" data-do="bag">Return to bag</button>')
+ }
+}
+const calm=matchMedia('(prefers-reduced-motion: reduce)')
+function animateBag(button,i){
+ if(calm.matches||!button.animate)return
+ const source=button.getBoundingClientRect(),target=$('bag').getBoundingClientRect()
+ if(dialog.open)return
+ const photo=document.createElement('img')
+ photo.src=catalog[i].image;photo.alt=''
+ const x=source.left+source.width/2-31,y=source.top-32
+ const dx=(target.bottom>0?target.left+target.width/2:innerWidth/2)-31-x,dy=(target.bottom>0?target.top+target.height/2:innerHeight-40)-31-y
+ photo.style.cssText='position:fixed;pointer-events:none;z-index:200;border-radius:50%;object-fit:cover;width:62px;height:62px;border:3px solid #fff7df;box-shadow:0 4px 17px #351d1240;top:'+y+'px;left:'+x+'px'
+ document.body.append(photo)
+ photo.animate([{transform:'scale(.28)'},{offset:.42,transform:'translate('+dx*.44+'px,'+(dy*.4-84)+'px) rotate(-24deg)'},{transform:'translate('+dx+'px,'+dy+'px) scale(.28)',opacity:0}],{duration:620,easing:'cubic-bezier(.28,.56,.48,1)'}).onfinish=()=>photo.remove()
+ button.animate([{transform:'scale(.9)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],310)
+ $('bag').animate([{transform:'scale(1)'},{transform:'scale(1.16)'},{transform:'scale(1)'}],{delay:460,duration:330})
+}
+let previousTotal=0
+function shippingMeter(){
+ const due=total(),before=Math.min(1,previousTotal/500)
+ previousTotal=due
+ return `<div role="status" class="shipping">${due>=500?'Free delivery unlocked':'₹'+(500-due)+' more for free delivery · otherwise ₹40'}<div class="rail"><i style="--from:${before};--to:${Math.min(1,due/500)}"></i></div></div>`
+}
 function bag(){
- panel('<small>Demo checkout</small><h2 id="title">Your bag</h2>'+(total()?cart.map((n,i)=>n?`<div class="rule"><b>${catalog[i].name}</b><div class="line"><div class="step"><button data-id="${i}" data-do="less" aria-label="Decrease ${catalog[i].name}">−</button>${n}<button data-id="${i}" data-do="more" aria-label="Increase ${catalog[i].name}" ${n===20?'disabled':''}>+</button></div>₹${n*catalog[i].price}</div></div>`:'').join('')+`<b class="line rule">Total <span>₹${total()}</span></b><button class="btn" data-do="checkout">Review demo order</button>`:'<p>Your bag is empty.</p>')+'<button data-do="shop">Continue shopping</button>')
+ panel('<small>Demo checkout</small><h2 id="title">Your bag</h2>'+(total()?cart.map((n,i)=>n?`<div class="rule"><b>${catalog[i].name}</b><div class="line"><div class="step"><button data-id="${i}" data-do="less" aria-label="Decrease ${catalog[i].name}">−</button>${n}<button data-id="${i}" data-do="more" aria-label="Increase ${catalog[i].name}" ${n===20?'disabled':''}>+</button></div>₹${n*catalog[i].price}</div></div>`:'').join('')+`<b class="line rule">Subtotal <span>₹${total()}</span></b>${shippingMeter()}<button class="btn" data-do="checkout">Review demo order</button>`:'<p>Your bag is empty.</p>')+'<button data-do="shop">Continue shopping</button>')
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button')
@@ -190,18 +298,17 @@ document.addEventListener('click',e=>{
  case 'bag':bag();break
  case 'add':
   if(cart[i]===20){if(dialog.open)dialog.close();announce('Limit of 20 per snack');break}
-  cart[i]++;save()
+  cart[i]++;save();animateBag(b,i)
   if(dialog.open)bag();else announce(catalog[i].name+' added')
   break
  case 'less':case 'more':
   cart[i]+=b.dataset.do==='less'?-1:1;save();bag()
   document.querySelector('#panel [data-do="'+b.dataset.do+'"][data-id="'+i+'"]:not(:disabled)')?.focus()
   break
- case 'checkout':
-  panel(`<small>Simulation only</small><h2 id="title">Review · ₹${total()}</h2><p>No money, address or payment details are collected. This will clear your demo bag.</p><label>Simulated payment<select id="pay"><option>Cash on delivery</option><option>UPI</option><option>Card</option></select></label><button class="btn" data-do="finish">Complete demo</button><button data-do="bag">Edit bag</button>`);break
+ case 'checkout':checkout();break
  case 'finish':
-  panel(`<small>Demo complete</small><h2 id="title">Thanks for trying Spice Route.</h2><p>Simulated total ₹${total()} · ${$('pay').value}. No order was placed.</p><button class="btn" data-do="shop">Back to the shelf</button>`)
-  cart.fill(0);save();break
+  panel(`<svg aria-hidden="true" class="receipt" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4"><circle cx="40" cy="40" r="36"/><path pathLength="1" d="M21 40l13 13 25-27" stroke-linecap="round" stroke-linejoin="round"/></svg><small>Demo complete</small><h2 id="title">Thanks for trying Spice Route.</h2><p>Simulated total ₹${quote.total} · ${$('pay').value}. No order was placed.</p><button class="btn" data-do="shop">Back to the shelf</button>`)
+  previousTotal=0;cart.fill(0);save();break
  case 'shop':dialog.close();location.hash='shop';break
  }
 })
@@ -210,4 +317,61 @@ $('search').oninput=render
 $('sort').onchange=render
 save();showFeature();render()
 
-</script></html>
+</script><script>(function(){
+const storeFront=!!document.querySelector('#photo'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const film=document.createElement('div'),replay=document.createElement('button'),progress=document.createElement('div')
+progress.id='progress';document.body.append(progress)
+replay.className='reelButton';replay.textContent=storeFront?'Replay the route':'Replay intro'
+document.querySelector(storeFront?'.copy .line':'.intro .actions').append(replay)
+film.id='film';film.hidden=true;film.className=storeFront?'store':'';film.setAttribute('role','dialog');film.setAttribute('aria-label','Silent introduction');film.setAttribute('aria-modal','true')
+const images=storeFront?[0,5,6].map(i=>`<img src="${catalog[i].image}" alt="">`).join(''):''
+const cities=['Malabar','Vidarbha','Kerala'].map((v,i)=>`<span class="place" style="animation-delay:${i*.72}s">${v}</span>`).join('')
+const form=Array.from({length:58},(_,i)=>`<ellipse cx="250" cy="250" rx="169" ry="62" style="--a:${i*360/58}deg;animation-delay:${i*.004}s"/>`).join('')
+const art=storeFront?`${images}<svg class="flourish" viewBox="0 0 1000 490" preserveAspectRatio="none"><path d="M0 360 Q130 170 245 283 T475 177 C566 84 565 278 484 175 S680 17 745 188 S870 455 1000 330" fill="none" stroke="#ffda70" stroke-width="4" pathLength="1"/></svg>${cities}`:`<svg viewBox="0 0 500 500" class="form" fill="none" stroke="currentColor" stroke-width="1.2">${form}</svg>`
+film.innerHTML=`<span class="slate">${storeFront?'SPICE ROUTE / INDIA':'AS.  /  SELECTED WORK'}</span><div class="scene" aria-hidden="true">${art}</div><div class="frame">${storeFront?'<svg class="floret" viewBox="0 0 60 60">'+document.querySelector('.logo svg').innerHTML+'</svg>':''}<span class="type">${storeFront?'Spice Route':'Animesh<br>Shukla.'}<span class="sub">${storeFront?'A snack atlas of India':'Data analysis · Python · AI'}</span></span></div><button>Skip intro</button>`
+document.body.append(film)
+let timer,back,playing=false
+function finish(){
+ if(!playing)return
+ playing=false;clearTimeout(timer);film.hidden=true
+ if(back)back.focus({preventScroll:true})
+}
+function play(user){
+ if(reduce.matches)return
+ back=user?replay:null;playing=true;film.hidden=false
+ film.querySelector('button').focus({preventScroll:true})
+ timer=setTimeout(finish,3930)
+}
+replay.onclick=()=>play(true);film.onclick=finish
+document.addEventListener('keydown',e=>{if(playing&&['Escape','Tab','Enter',' '].includes(e.key)){finish();if(e.key!=='Tab')e.preventDefault()}})
+addEventListener('scroll',()=>{
+ progress.style.transform=`scaleX(${Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))})`
+ if(playing && back)finish()
+},{passive:true})
+for(const type of ['wheel','touchmove'])addEventListener(type,finish,{passive:true})
+reduce.onchange=finish
+if(!reduce.matches){
+ play(false)
+ const observer=new IntersectionObserver(entries=>entries.forEach((x,i)=>{if(x.isIntersecting){x.target.style.setProperty('--pause',(i%4)*.065+'s');x.target.classList.add('animate-in');observer.unobserve(x.target)}}),{threshold:.05})
+ document.querySelectorAll('.tile,.row,.about>div,article,main .tools,.tags,footer h2').forEach(e=>observer.observe(e))
+}
+if(storeFront){
+ const photo=document.querySelector('#photo')
+ photo.addEventListener('load',()=>{photo.classList.remove('swap');void photo.offsetWidth;photo.classList.add('swap')})
+ const control=document.createElement('button')
+ control.className='round'
+ let auto=!reduce.matches
+ const sync=()=>{document.body.classList.toggle('still',!auto);control.textContent=auto?'Ⅱ':'▷';control.setAttribute('aria-label',auto?'Pause slideshow':'Play slideshow')}
+ control.onclick=()=>{auto=!auto;sync()};reduce.addEventListener('change',()=>{auto=!reduce.matches;sync()})
+ sync()
+ document.querySelector('.caption').append(control)
+ const pause=()=>{auto=false;sync()}
+ document.querySelectorAll('.caption button:not(:last-child)').forEach(b=>b.addEventListener('click',pause))
+ setInterval(()=>{
+ if(!auto||playing||document.hidden||document.querySelector('dialog[open]')||photo.matches(':hover')||document.activeElement?.closest('.caption')||photo.getBoundingClientRect().bottom<0)return
+ spot=(spot+1)%catalog.length;showFeature()
+ },6500)
+}
+})()</script></body></html>
+
+

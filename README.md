@@ -2,20 +2,34 @@
 
 **[Open the storefront](https://animesh-shukla.dampchicory512.chatgpt.site/spice-route/)** · [Source](storefront/index.html) · [Portfolio](https://animesh-shukla.dampchicory512.chatgpt.site/)
 
+## Run the interactive case study
+
+The browser keeps an eight-item bag. At review time the server validates quantities, recalculates prices from its catalog and adds ₹40 for delivery below ₹500. The checkout is a simulation. No personal data or payment authorization is required.
+
+From the repository root with Node.js 20 or later, run
+
+```sh
+node storefront/server.mjs
+```
+
+Open [localhost:8080](http://127.0.0.1:8080). The UI and API share the same origin.
+
+## Project notes
+
 An eight-product snack shop built for my AI marketing coursework at IILM University. The storefront lets visitors compare regions, ingredients and prices, then build a box without entering an email address or payment details.
 
 ## Try a shopping journey
 
 1. Choose **Find my flavour** and select spicy snacks up to ₹200. The finder should explain that there is no exact match.
 2. Switch to mild. Kerala Banana Chips fit the budget at ₹175.
-3. Add a pack, refresh the page and open the bag. Increase the quantity to two and check the ₹350 total.
+3. Add a pack, refresh the page and open the bag. Increase the quantity to two and check the ₹350 subtotal. The quote adds ₹40 for delivery below ₹500.
 4. Review the simulated order. Completing it clears the bag without placing an order.
 
 ## How it works
 
 The finder filters the catalog by flavour and price, then picks the lowest-priced match. The bag validates quantities read from local storage and recalculates totals from catalog prices. The storefront uses native HTML dialogs, responsive CSS and plain JavaScript.
 
-Open `storefront/index.html` in a browser to run the new version. The repository uses the original catalog image URLs. The public build serves local copies of those eight images.
+Start the local server below to run the new version. The repository uses the original catalog image URLs. The public build serves local copies of those eight images.
 
 ## Marketing analysis
 
