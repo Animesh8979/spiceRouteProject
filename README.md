@@ -1,7 +1,7 @@
 # 🌿 Spice Route — Premium Regional Indian Snacks
 
 > **IILM University | AI Marketing Course (AIMC) | Academic Project Submission**
-> **Student:** Anhad Vikal | **Roll No:** 2331233 | **Deadline:** 21st April 2026
+> **Deadline:** 21st April 2026
 
 ---
 
