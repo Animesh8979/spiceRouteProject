@@ -109,13 +109,154 @@ article:hover .crop img{transform:scale(1.06)}
 @keyframes stamp{from{transform:translateX(-50%) rotate(-12deg)}to{transform:translateX(-50%) rotate(9deg)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}#film,.reelButton{display:none!important}}
 @media(max-width:540px){#film .type{font-size:15vw}#film .sub{letter-spacing:.03em;font-size:11px}.reelButton{font-size:13px}}
+</style><style>
+#tasting {
+  background:#123f36;
+  color:#fff5d8;
+  display:grid;
+  grid-template-columns:minmax(17rem,.76fr) minmax(0,1.24fr);
+  gap:5vw;
+  padding:clamp(40px,4.5vw,80px) 5vw;
+  align-items:center;
+  position:relative;
+}
+#tasting [hidden], #bagTray[hidden] {display:none}
+#tasting::after {
+  content:"";position:absolute;bottom:-9px;left:0;width:100%;height:10px;
+  background:radial-gradient(ellipse at 50% 0,#123f36 0 65%,transparent 69%) repeat-x 0 0/24px 10px;
+}
+#tasting small {color:#ffcf69;letter-spacing:.14em}
+#tasting h2 {font:italic clamp(42px,4.6vw,92px)/1.04 Georgia,serif;letter-spacing:-.055em;margin:6px 0 14px}
+.build p {max-width:37ch}
+#already:not(:empty) {font-size:.92rem;margin-top:10px;color:#ffdd97}
+.boxControls,.packOptions,.pick,.boxActions,.shuffle {display:flex;align-items:center}
+.boxControls {gap:1rem;margin-top:24px;flex-wrap:wrap;align-items:end}
+.boxControls fieldset {min-width:0;border:none;padding:0;margin:0}
+.boxControls legend,.boxControls label {padding:0;font-weight:bold;font-size:.92rem}
+.packOptions,.boxControls select {border-radius:26px;border:1px solid #ffe9a894;background:transparent;margin-top:7px;height:46px}
+.packOptions button {border-radius:50%;width:44px;height:44px;font-weight:bold}
+.packOptions button[aria-pressed="true"] {background:#fff5d8;color:#123f36}
+.boxControls select {display:block;min-width:8.6rem;padding:0 30px 0 16px;color:inherit;font:700 1rem/1.2 Arial,sans-serif;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23fff5d8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+.boxControls option {background:#fff5d8;color:var(--ink)}
+.selection {min-width:0}
+#choices {display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:16px}
+.pick {flex-direction:column;justify-content:flex-start;text-align:center;gap:8px}
+.pick .roundel {
+  display:block;width:min(87%,160px);aspect-ratio:1;position:relative;
+  margin:5px 0 9px;box-shadow:0 10px 16px #031c1b66;
+  outline:1px dashed #ffe5aa96;outline-offset:5px;border-radius:50%;
+}
+.roundel img {width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #ffde88;background:#d58339}
+.pick .display {font-size:clamp(1.2rem,1.65vw,2.125rem);line-height:1.13;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
+.pick .mixPrice {font-weight:bold;font-size:.875rem;color:#ffdd97;margin-top:auto}
+#tasting .boxCost {border-top:1px dashed #ffe4a766;padding-top:16px;margin-top:20px;gap:12px}
+.boxActions {gap:18px}
+.shuffle {gap:8px;min-height:44px;font-weight:bold;font-size:.94rem}
+#tasting .btn {background:#ffcf69;color:var(--ink)}
+#tasting .btn:hover {background:#fff5d8}
+#tasting :focus-visible {outline-color:#ffdd97}
+#boxInfo {display:grid;gap:2px;font-size:.94rem}
+#boxInfo b {font-size:1.05rem}
+.noMix {grid-column:1/-1;font:italic clamp(1.55rem,2.3vw,2.5rem)/1.18 Georgia,serif;max-width:26ch}
+#undoMix {border-bottom:1px dashed #ac8c6b;padding-bottom:10px;gap:6px}
+#undoMix button {font-weight:bold;text-decoration:underline;color:var(--red);min-height:36px}
+#bagTray {display:flex;align-items:center;gap:12px;position:fixed;right:18px;bottom:max(18px,env(safe-area-inset-bottom));background:var(--ink);color:#fff5d8;border:2px solid #fff5d8;padding:13px 21px;border-radius:35px;font-weight:bold;box-shadow:0 5px 20px #310b092e;z-index:20}
+#bagTray span {padding-left:12px;border-left:1px solid #fff5d880;color:var(--sun)}
+#bagTray:hover {background:var(--red)}
+body:has(#bagTray:not([hidden])) footer {padding-bottom:max(5vw,96px)}
+#alert {pointer-events:none;z-index:21}
+body:has(#bagTray:not([hidden])) #alert {bottom:96px}
+#progress {background:#ffc341}
+#panel .packRow {display:grid;grid-template-columns:clamp(48px,12vw,66px) minmax(0,1fr);gap:14px;align-items:center}
+#panel .packRow img {display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+#panel .packRow .line {margin-top:6px}
+#panel .packRow .step {gap:9px}
+#panel .step button {width:40px;height:40px}
+#panel .packRow b {line-height:1.3;display:block}
+#panel #undoMix + .packRow {border-top:0;padding-top:0}
+@media(max-width:960px) {
+  #tasting {grid-template-columns:minmax(0,1fr);gap:32px}
+  .build {display:grid;grid-template-columns:1fr auto;column-gap:24px}
+  .build p,.build h2,.build small {grid-column:1}
+  .boxControls {grid-column:2;grid-row:1/4;align-content:center;margin-top:0}
+  #tasting .pick .display {font-size:1.42rem}
+}
+@media(max-width:760px) {
+  .build {display:block}
+  .boxControls {margin-top:18px}
+  #tasting {gap:24px}
+  #choices {grid-template-columns:minmax(0,1fr);gap:14px}
+  #choices .pick {display:grid;grid-template-columns:58px 1fr auto;gap:12px;text-align:left}
+  .pick .roundel {width:50px;margin:4px;outline-offset:3px}
+  #tasting .pick .display {font-size:1.3rem;max-width:none}
+  .pick .mixPrice {margin:0;font-size:.91rem;text-align:right}
+  .pick .mixPrice span {display:block;font-weight:normal}
+  .pick .mixPrice i {display:none}
+  .boxActions {justify-content:space-between;width:100%;gap:8px}
+  .boxActions .btn {padding-inline:16px}
+  #boxInfo {width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+}
+@media(max-width:380px) {
+  .boxControls {gap:10px}
+  .boxControls select {min-width:7.5rem}
+  .boxActions .btn {padding-inline:12px}
+  .shuffle {gap:4px;font-size:.88rem}
+  #choices .pick {gap:8px}
+  #panel .packRow {grid-template-columns:38px minmax(0,1fr);gap:10px}
+  #panel .packRow .step {gap:6px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .pick .roundel,.shuffle svg {transition:transform .4s cubic-bezier(.22,.72,.26,1)}
+  .pick:hover .roundel {transform:translateY(-4px) rotate(-6deg)}
+  .shuffle:hover svg {transform:rotate(140deg)}
+  .pick {animation:dealPack .38s var(--beat,0s) both cubic-bezier(.21,.8,.23,1)}
+  #bagTray {animation:liftTray .3s ease-out both}
+  #undoMix ~ .packRow img {animation:dealPack .46s var(--beat,0s) both cubic-bezier(.21,.8,.23,1)}
+  @keyframes dealPack {from {opacity:0;transform:translateY(18px) rotate(-6deg) scale(.84)}}
+  @keyframes liftTray {from {opacity:0;transform:translateY(24px)}}
+}
+.onlyReader {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 </style></head><body>
 <header><a href="#" class="logo"><svg viewBox="0 0 60 60" aria-hidden="true"><g fill="currentColor"><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(0 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(36 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(72 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(108 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(144 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(180 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(216 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(252 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(288 30 30)"/><ellipse cx="30" cy="16" rx="6" ry="15" transform="rotate(324 30 30)"/></g><circle cx="30" cy="30" r="9" fill="#ffca50"/></svg>Spice Route</a>
-<nav><a href="#shop">Shop snacks</a><button data-do="quiz">Taste finder</button><button class="btn" data-do="bag" id="bag">Bag (0)</button></nav></header>
+<nav><a href="#tasting">Build a box</a><a href="#shop">Shop snacks</a><button data-do="quiz">Taste finder</button><button class="btn" data-do="bag" id="bag">Bag (0)</button></nav></header>
 <section class="hero"><div class="copy"><small>Regional Indian snacks</small><h1>India, one<br><em>bite</em> at&nbsp;a&nbsp;time.</h1><p>Black pepper from the Malabar coast. A kick of chilli from Vidarbha. Pick a place to start your snack box.</p><div class="line"><a class="btn" href="#shop">Shop all eight</a><button data-do="quiz"><u>Find my flavour</u></button></div></div>
 <div class="feature"><img id="photo" alt=""><div class="caption"><button id="spot" aria-live="polite"></button><button class="round" data-do="prev" aria-label="Previous snack">←</button><button class="round" data-do="next" aria-label="Next snack">→</button></div></div>
 <svg class="seal" viewBox="0 0 160 160" aria-hidden="true"><g fill="#ffca50"><circle cx="80" cy="16" r="15" transform="rotate(0 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(18 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(36 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(54 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(72 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(90 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(108 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(126 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(144 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(162 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(180 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(198 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(216 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(234 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(252 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(270 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(288 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(306 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(324 80 80)"/><circle cx="80" cy="16" r="15" transform="rotate(342 80 80)"/><circle cx="80" cy="80" r="66"/></g><circle cx="80" cy="80" r="69" stroke="currentColor" stroke-dasharray="3 3" stroke-width="2" fill="none"/><g text-anchor="middle" fill="currentColor"><text x="80" y="53" font-family="monospace" font-size="14">THE SNACK</text><text x="78" y="98" font-family="Georgia" font-style="italic" font-size="47">Atlas</text><text x="80" y="120" font-family="monospace" font-size="14">OF INDIA</text></g></svg></section>
 <div class="ribbon"></div>
+<section id="tasting" aria-labelledby="boxTitle">
+  <div class="build">
+    <small>Mix &amp; match</small>
+    <h2 id="boxTitle">The tasting box</h2>
+    <p>One pack per region. Your budget covers the whole bag, including delivery.</p>
+    <div class="boxControls">
+      <fieldset>
+        <legend>Packs to add</legend>
+        <div class="packOptions">
+          <button type="button" data-packs="2" aria-pressed="false">2</button>
+          <button type="button" data-packs="3" aria-pressed="true">3</button>
+          <button type="button" data-packs="4" aria-pressed="false">4</button>
+        </div>
+      </fieldset>
+      <label>Budget limit<select id="boxLimit"></select></label>
+    </div>
+    <p id="already"></p>
+  </div>
+  <div class="selection">
+    <div id="choices"></div>
+    <div class="line boxCost">
+      <div role="status" aria-atomic="true" id="boxInfo"></div>
+      <div class="line boxActions">
+        <button class="shuffle" data-do="shuffle">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M3 11a9 9 0 0 1 15-6l3 3m0-6v6h-6M21 13a9 9 0 0 1-15 6l-3-3m0 6v-6h6"/></svg>
+          Another mix
+        </button>
+        <button class="btn" data-do="mix" id="addMix"></button>
+      </div>
+    </div>
+  </div>
+</section>
+<button type="button" id="bagTray" data-do="bag" hidden>View bag</button>
+
 <main id="shop"><div class="tools"><div><small id="count" aria-live="polite"></small><h2>The snack shelf</h2></div><div class="line"><input type="search" id="search" placeholder="Search by snack or region" aria-label="Search snacks or regions"><select id="sort" aria-label="Sort snacks"><option value="0">House picks</option><option value="1">Price low to high</option><option value="-1">Price high to low</option></select></div></div><div class="tags" id="tags"></div><div id="grid"></div></main>
 <footer><p>Spice Route is a student storefront by Animesh Shukla. Prices and ingredients are illustrative. No payments or orders are processed.</p><a href="https://animesh-shukla.dampchicory512.chatgpt.site/">Portfolio</a><a href="https://github.com/Animesh8979/spiceRouteProject">Source code</a></footer>
 <dialog aria-labelledby="title"><button class="round" id="close" aria-label="Close">×</button><div id="panel" class="details"></div></dialog><div id="alert" role="status"></div>
@@ -198,7 +339,124 @@ try{
  const saved=JSON.parse(localStorage.getItem(key))
  if(Array.isArray(saved)&&saved.length===catalog.length&&saved.every(n=>Number.isInteger(n)&&n>=0&&n<=20))cart=saved
 }catch{}
+// Quote candidate tasting boxes against the complete bag, not individual pack prices.
+function calculateBag(items,quantities){
+ const lines=items.filter(p=>quantities[p.id]).map(({id,price})=>({
+  id,price,qty:quantities[id],total:price*quantities[id]
+ }))
+ const subtotal=lines.reduce((sum,p)=>sum+p.total,0)
+ const shipping=subtotal>0&&subtotal<500?40:0
+ return {lines,subtotal,shipping,total:subtotal+shipping,freeAt:500}
+}
+function verifiedQuote(items,quantities,q){
+ if(!q||!Array.isArray(q.lines)||!quantities.some(Boolean))return false
+ const expected=calculateBag(items,quantities)
+ return ['subtotal','shipping','total','freeAt'].every(k=>q[k]===expected[k])
+  &&expected.lines.length===q.lines.length
+  &&expected.lines.every((p,i)=>['id','price','qty','total'].every(k=>p[k]===q.lines[i]?.[k]))
+}
+function tastingBoxes(items,quantities,count){
+ const boxes=[]
+ function choose(start,picks){
+  if(picks.length===count){
+   const next=quantities.slice()
+   for(const p of picks)next[p.id]++
+   const quote=calculateBag(items,next)
+   boxes.push({
+    picks,next,quote,
+    variety:new Set(picks.map(p=>p.profile)).size,
+    cost:picks.reduce((sum,p)=>sum+p.price,0)
+   })
+   return
+  }
+  for(let i=start;i<=items.length-(count-picks.length);i++){
+   const item=items[i]
+   if(quantities[item.id]===20||picks.some(p=>p.region===item.region))continue
+   choose(i+1,[...picks,item])
+  }
+ }
+ choose(0,[])
+ return boxes.sort((a,b)=>b.variety-a.variety||a.quote.total-b.quote.total)
+}
+function receiptText(items,order,method){
+ return [
+  'Spice Route · Demo receipt','No payment or order was processed.','',
+  ...order.lines.map(row=>`${row.qty} × ${items[row.id].name} @ ₹${row.price} = ₹${row.total}`),
+  '',`Subtotal   ₹${order.subtotal}`,`Delivery   ₹${order.shipping}`,`Total      ₹${order.total}`,
+  `Simulated method   ${method}`
+ ].join('\n')
+}
+// Tasting box interface
+const rupees=value=>'₹'+value.toLocaleString('en-IN')
+let size=3,rotation=0,currentMix,undo=null,receipt='',headerVisible=true
+const limit=$('boxLimit')
+const nextLimit=amount=>Math.ceil(amount/250)*250
+function drawLimit(){
+ const cap=Number(limit.value)||750
+ const values=new Set([500,750,1000,1250,1500,cap])
+ for(let p=nextLimit(total()+375);p<=total()+2050;p+=250)values.add(p)
+ limit.innerHTML=[...values].sort((a,b)=>a-b).map(v=>`<option value="${v}"${v===cap?' selected':''}>${rupees(v)}</option>`).join('')
+}
+function showMix(){
+ const mixes=tastingBoxes(catalog,cart,size)
+ const matches=mixes.filter(m=>m.quote.total<=Number(limit.value))
+ const add=$('addMix'),another=document.querySelector('[data-do="shuffle"]')
+ const selection=$('choices')
+ const count=cart.reduce((sum,n)=>sum+n,0)
+ $('already').textContent=count?`In bag · ${count} ${count===1?'pack':'packs'} · ${rupees(total())} before delivery`:''
+ another.hidden=matches.length<2
+ currentMix=matches[rotation%matches.length]
+ if(!currentMix){
+  const needed=mixes.length?Math.min(...mixes.map(m=>m.quote.total)):0
+  selection.innerHTML=`<p class="noMix">${needed?'That mix is over budget.':'Too many packs in the bag for this mix.'}</p>`
+  $('boxInfo').textContent=needed?`The lowest total for ${size} more packs is ${rupees(needed)}, including delivery.`:'Remove packs from your bag or choose a smaller box.'
+  add.textContent=needed?`Set limit to ${rupees(nextLimit(needed))}`:'Edit bag'
+  add.dataset.do=needed?'expand':'bag'
+  add.dataset.limit=String(nextLimit(needed))
+  return
+ }
+ const {picks,quote,cost}=currentMix
+ selection.style.setProperty('--n',size)
+ selection.innerHTML=picks.map((p,i)=>`<button class="pick" data-do="detail" data-id="${p.id}" style="--beat:${i*.065}s">
+   <span class="roundel"><img alt="" loading="lazy" src="${p.image}"></span>
+   <span class="display">${p.name}</span>
+   <span class="mixPrice"><span>${p.profile}</span><i> · </i>${rupees(p.price)}</span></button>`).join('')
+ $('boxInfo').innerHTML=`<b>Bag total ${rupees(quote.total)}</b><span>${quote.shipping?'Includes '+rupees(quote.shipping)+' delivery':'Free delivery'}</span><span class="onlyReader">${picks.map(p=>p.name).join(', ')}</span>`
+ add.textContent=`Add all ${size} · ${rupees(cost)}`
+ add.dataset.do='mix'
+}
+function updateTray(){
+ const tray=$('bagTray')
+ tray.hidden=headerVisible||total()===0
+ tray.innerHTML=`View bag (${cart.reduce((a,b)=>a+b,0)}) <span>${rupees(total())}</span>`
+ tray.setAttribute('aria-label',`View bag, subtotal ${rupees(total())}`)
+}
+function startBoxes(){
+ drawLimit()
+ showMix()
+ limit.addEventListener('change',()=>{rotation=0;showMix()})
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{headerVisible=entry.isIntersecting;updateTray()}).observe($('bag'))
+ }
+}
+function addTastingBox(){
+ if(!currentMix||currentMix.quote.total>Number(limit.value))return
+ const prior=cart.slice()
+ cart=currentMix.next
+ save()
+ undo=prior
+ bag()
+}
+function downloadReceipt(){
+ if(!receipt)return
+ const link=document.createElement('a')
+ const url=URL.createObjectURL(new Blob([receipt],{type:'text/plain;charset=utf-8'}))
+ link.href=url;link.download='Spice-Route-demo-receipt.txt'
+ document.body.append(link);link.click();link.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
 function save(){
+ undo=null;rotation=0;drawLimit();showMix();updateTray()
  $('bag').textContent=`Bag (${cart.reduce((a,b)=>a+b,0)})`
  try{localStorage.setItem(key,JSON.stringify(cart))}catch{}
 }
@@ -242,28 +500,32 @@ function match(){
  detail(p,`${p.profile} · lowest price within ₹${max}`)
 }
 const total=()=>cart.reduce((sum,n,i)=>sum+n*catalog[i].price,0)
-let quote
+let quote,requestNo=0
+dialog.addEventListener('close',()=>{if(!dialog.open)requestNo++})
 async function checkout(){
+ const request=++requestNo
+ function pending(){return request===requestNo&&dialog.open&&$('title')?.textContent==='Checking prices…'}
  const snapshot=cart.join(',')
  panel('<small>Demo checkout</small><h2 id="title">Checking prices…</h2>')
  try{
   const res=await fetch('/api/spice-route?qty='+snapshot)
   const result=await res.json()
-  if(!res.ok||snapshot!==cart.join(',')||result.subtotal!==total())throw Error()
-  if(!dialog.open||$('title').textContent!=='Checking prices…')return
+  if(!pending())return
+  if(!res.ok||snapshot!==cart.join(',')||!verifiedQuote(catalog,cart,result))throw Error()
   quote=result
   panel(`<small>Simulation only</small><h2 id="title">Review your box</h2>`+
   result.lines.map(x=>`<div class="line rule"><span>${x.qty} × ${catalog[x.id].name}</span>₹${x.total}</div>`).join('')+
   `<div class="line rule">Delivery <span>${result.shipping?'₹'+result.shipping:'Free'}</span></div><b class="line">Total <span>₹${result.total}</span></b>
   <p>No money or personal details are collected. This clears your demo bag.</p><label>Simulated payment<select id="pay"><option>Cash on delivery</option><option>UPI</option><option>Card</option></select></label><button class="btn" data-do="finish">Complete demo</button><button data-do="bag">Edit bag</button>`)
  }catch{
-  if(dialog.open)panel('<small>Checkout</small><h2 id="title">Could not verify prices</h2><p>Your bag is saved. Reconnect and try again.</p><button class="btn" data-do="bag">Return to bag</button>')
+  if(pending())panel('<small>Checkout</small><h2 id="title">Could not verify prices</h2><p>Your bag is saved. Reconnect and try again.</p><button class="btn" data-do="bag">Return to bag</button>')
  }
 }
 const calm=matchMedia('(prefers-reduced-motion: reduce)')
 function animateBag(button,i){
  if(calm.matches||!button.animate)return
- const source=button.getBoundingClientRect(),target=$('bag').getBoundingClientRect()
+ const endpoint=$('bagTray').hidden?$('bag'):$('bagTray')
+ const source=button.getBoundingClientRect(),target=endpoint.getBoundingClientRect()
  if(dialog.open)return
  const photo=document.createElement('img')
  photo.src=catalog[i].image;photo.alt=''
@@ -273,7 +535,7 @@ function animateBag(button,i){
  document.body.append(photo)
  photo.animate([{transform:'scale(.28)'},{offset:.42,transform:'translate('+dx*.44+'px,'+(dy*.4-84)+'px) rotate(-24deg)'},{transform:'translate('+dx+'px,'+dy+'px) scale(.28)',opacity:0}],{duration:620,easing:'cubic-bezier(.28,.56,.48,1)'}).onfinish=()=>photo.remove()
  button.animate([{transform:'scale(.9)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],310)
- $('bag').animate([{transform:'scale(1)'},{transform:'scale(1.16)'},{transform:'scale(1)'}],{delay:460,duration:330})
+ endpoint.animate([{transform:'scale(1)'},{transform:'scale(1.16)'},{transform:'scale(1)'}],{delay:460,duration:330})
 }
 let previousTotal=0
 function shippingMeter(){
@@ -282,14 +544,43 @@ function shippingMeter(){
  return `<div role="status" class="shipping">${due>=500?'Free delivery unlocked':'₹'+(500-due)+' more for free delivery · otherwise ₹40'}<div class="rail"><i style="--from:${before};--to:${Math.min(1,due/500)}"></i></div></div>`
 }
 function bag(){
- panel('<small>Demo checkout</small><h2 id="title">Your bag</h2>'+(total()?cart.map((n,i)=>n?`<div class="rule"><b>${catalog[i].name}</b><div class="line"><div class="step"><button data-id="${i}" data-do="less" aria-label="Decrease ${catalog[i].name}">−</button>${n}<button data-id="${i}" data-do="more" aria-label="Increase ${catalog[i].name}" ${n===20?'disabled':''}>+</button></div>₹${n*catalog[i].price}</div></div>`:'').join('')+`<b class="line rule">Subtotal <span>₹${total()}</span></b>${shippingMeter()}<button class="btn" data-do="checkout">Review demo order</button>`:'<p>Your bag is empty.</p>')+'<button data-do="shop">Continue shopping</button>')
+ const undoAction=undo?'<div class="line" id="undoMix"><span role="status">Tasting box added</span><button data-do="undoMix">Undo</button></div>':''
+ const rows=cart.map((n,i)=>{
+  if(!n)return ''
+  const p=catalog[i]
+  return `<div class="rule packRow" style="--beat:${i*.045}s">
+   <img src="${p.image}" alt="">
+   <div><b>${p.name}</b><div class="line">
+    <div class="step">
+     <button data-id="${i}" data-do="less" aria-label="Decrease ${p.name}">−</button>
+     ${n}
+     <button data-id="${i}" data-do="more" aria-label="Increase ${p.name}" ${n===20?'disabled':''}>+</button>
+    </div>
+    ${rupees(n*p.price)}
+   </div></div>
+  </div>`
+ }).join('')
+ const summary=total()?`${undoAction}${rows}
+  <b class="line rule">Subtotal <span>${rupees(total())}</span></b>
+  ${shippingMeter()}<button class="btn" data-do="checkout">Review demo order</button>`:'<p>Your bag is empty.</p>'
+ panel(`<small>Demo checkout</small><h2 id="title">Your bag</h2>${summary}<button data-do="shop">Continue shopping</button>`)
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b)return
  if(b.dataset.filter){active=b.dataset.filter;render();document.querySelector('[data-filter="'+active+'"]').focus({preventScroll:true});return}
+ if(b.dataset.packs){
+  size=Number(b.dataset.packs)
+  document.querySelectorAll('[data-packs]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)))
+  rotation=0;showMix();return
+ }
  const i=+b.dataset.id
  switch(b.dataset.do){
+ case 'shuffle':rotation++;showMix();break
+ case 'expand':limit.value=b.dataset.limit;rotation=0;showMix();break
+ case 'mix':addTastingBox();break
+ case 'undoMix':if(undo){cart=undo;save();bag()}break
+ case 'receipt':downloadReceipt();break
  case 'reset':active='All';$('search').value='';render();break
  case 'prev':case 'next':spot=(spot+(b.dataset.do==='prev'?7:1))%8;showFeature();break
  case 'detail':detail(catalog[i]);break
@@ -307,15 +598,17 @@ document.addEventListener('click',e=>{
   break
  case 'checkout':checkout();break
  case 'finish':
-  panel(`<svg aria-hidden="true" class="receipt" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4"><circle cx="40" cy="40" r="36"/><path pathLength="1" d="M21 40l13 13 25-27" stroke-linecap="round" stroke-linejoin="round"/></svg><small>Demo complete</small><h2 id="title">Thanks for trying Spice Route.</h2><p>Simulated total ₹${quote.total} · ${$('pay').value}. No order was placed.</p><button class="btn" data-do="shop">Back to the shelf</button>`)
-  previousTotal=0;cart.fill(0);save();break
+  if(!verifiedQuote(catalog,cart,quote)){bag();break}
+  receipt=receiptText(catalog,quote,$('pay').value)
+  panel(`<svg aria-hidden="true" class="receipt" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4"><circle cx="40" cy="40" r="36"/><path pathLength="1" d="M21 40l13 13 25-27" stroke-linecap="round" stroke-linejoin="round"/></svg><small>Demo complete</small><h2 id="title">Thanks for trying Spice Route.</h2><p>Simulated total ₹${quote.total} · ${$('pay').value}. No order was placed.</p><button class="btn" data-do="receipt">Download demo receipt</button><button data-do="shop">Back to the shelf</button>`)
+  quote=null;previousTotal=0;cart.fill(0);save();break
  case 'shop':dialog.close();location.hash='shop';break
  }
 })
 $('close').onclick=()=>dialog.close()
 $('search').oninput=render
 $('sort').onchange=render
-save();showFeature();render()
+startBoxes();save();showFeature();render()
 
 </script><script>(function(){
 const storeFront=!!document.querySelector('#photo'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
@@ -350,8 +643,8 @@ addEventListener('scroll',()=>{
 },{passive:true})
 for(const type of ['wheel','touchmove'])addEventListener(type,finish,{passive:true})
 reduce.onchange=finish
-if(!reduce.matches){
- play(false)
+if(!reduce.matches)play(false)
+if(!reduce.matches&&'IntersectionObserver' in window){
  const observer=new IntersectionObserver(entries=>entries.forEach((x,i)=>{if(x.isIntersecting){x.target.style.setProperty('--pause',(i%4)*.065+'s');x.target.classList.add('animate-in');observer.unobserve(x.target)}}),{threshold:.05})
  document.querySelectorAll('.tile,.row,.about>div,article,main .tools,.tags,footer h2').forEach(e=>observer.observe(e))
 }

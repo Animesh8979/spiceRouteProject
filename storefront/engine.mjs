@@ -1,5 +1,6 @@
+const prices=[495,245,375,195,445,225,175,215]
 export default function run(q){
- const prices=[495,245,375,195,445,225,175,215]
+ if(q.getAll('qty').length!==1 || [...q.keys()].some(key=>key!=='qty'))throw Error('Provide one quantity list')
  const raw=q.get('qty')||''
  if(!/^\d{1,2}(,\d{1,2}){7}$/.test(raw))throw Error('Invalid quantities')
  const qty=raw.split(',').map(Number)

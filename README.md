@@ -2,6 +2,19 @@
 
 **[Open the storefront](https://animesh-shukla.dampchicory512.chatgpt.site/spice-route/)** · [Source](storefront/index.html) · [Portfolio](https://animesh-shukla.dampchicory512.chatgpt.site/)
 
+Built by **Animesh Shukla** for AI marketing coursework at IILM University.
+
+## Build a tasting box
+
+Pick two, three or four snacks and a limit for the whole bag. Each box visits a different region per pack. The builder looks for the widest flavour range first, then the lowest delivered price. **Another mix** cycles through other combinations that fit. If nothing fits, the shop shows the minimum total and lets you decide whether to raise the budget.
+
+| Example with an empty bag | Snacks | Delivery | Total |
+| --- | ---: | ---: | ---: |
+| Kerala Banana Chips and Punjabi Mixture | ₹370 | ₹40 | ₹410 |
+| Add Vidarbha Chilli Mix to those two | ₹595 | Free | ₹595 |
+
+The second combination fits a ₹750 limit. With a ₹195 packet already in the bag, the same three additions would cost ₹790 in total. The shop leaves the original bag intact until you accept a higher limit or choose a smaller box. You can undo a box addition before the next bag edit.
+
 ## Run the interactive case study
 
 The browser keeps an eight-item bag. At review time the server validates quantities, recalculates prices from its catalog and adds ₹40 for delivery below ₹500. The checkout is a simulation. No personal data or payment authorization is required.
@@ -9,27 +22,24 @@ The browser keeps an eight-item bag. At review time the server validates quantit
 From the repository root with Node.js 20 or later, run
 
 ```sh
+node --test storefront/checkout.test.mjs
 node storefront/server.mjs
 ```
 
 Open [localhost:8080](http://127.0.0.1:8080). The UI and API share the same origin.
-
-## Project notes
-
-An eight-product snack shop built for my AI marketing coursework at IILM University. The storefront lets visitors compare regions, ingredients and prices, then build a box without entering an email address or payment details.
 
 ## Try a shopping journey
 
 1. Choose **Find my flavour** and select spicy snacks up to ₹200. The finder should explain that there is no exact match.
 2. Switch to mild. Kerala Banana Chips fit the budget at ₹175.
 3. Add a pack, refresh the page and open the bag. Increase the quantity to two and check the ₹350 subtotal. The quote adds ₹40 for delivery below ₹500.
-4. Review the simulated order. Completing it clears the bag without placing an order.
+4. Review the simulated order. Completing it clears the bag and offers a plain-text demo receipt. The receipt stays on your device.
 
 ## How it works
 
-The finder filters the catalog by flavour and price, then picks the lowest-priced match. The bag validates quantities read from local storage and recalculates totals from catalog prices. The storefront uses native HTML dialogs, responsive CSS and plain JavaScript.
+The finder filters the catalog by flavour and price, then picks the lowest-priced match. The box builder checks every eligible combination of distinct regions and skips products already at the 20-pack limit. The browser validates saved quantities. At checkout it compares each returned line, delivery fee and total against the current bag. A mismatch preserves the bag for a fresh quote.
 
-Start the local server below to run the new version. The repository uses the original catalog image URLs. The public build serves local copies of those eight images.
+The tests compare the storefront's box combinations with a separate enumeration of the catalog and validate each total against the server. They also exercise undo, corrupted storage, stale responses and the receipt. The storefront uses native dialogs and honours reduced-motion settings. This repository uses the original catalog image URLs. The public build serves local copies of those eight images.
 
 ## Marketing analysis
 
