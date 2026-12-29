@@ -148,6 +148,8 @@ test('completing a verified demo saves a local itemised receipt and empties the 
  s.press({do:'finish'})
  assert.deepEqual(s.saved(),empty())
  assert.match(s.el('panel').innerHTML,/Download demo receipt/)
+ assert.match(s.el('panel').innerHTML,/ledgerpulse\/#spice-390"/)
+ assert.doesNotMatch(s.el('panel').innerHTML,/href="[^"]*UPI/)
  assert.match(s.download(),/2 × Kerala Banana Chips @ ₹175 = ₹350/)
  assert.match(s.download(),/Total +₹390/)
  assert.match(s.download(),/No payment or order was processed/)

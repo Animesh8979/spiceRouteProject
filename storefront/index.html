@@ -597,7 +597,7 @@ document.addEventListener('click',e=>{
  case 'finish':
   if(!verifiedQuote(catalog,cart,quote)){bag();break}
   receipt=receiptText(catalog,quote,$('pay').value)
-  panel(`<svg aria-hidden="true" class="receipt" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4"><circle cx="40" cy="40" r="36"/><path pathLength="1" d="M21 40l13 13 25-27" stroke-linecap="round" stroke-linejoin="round"/></svg><small>Demo complete</small><h2 id="title">Thanks for trying Spice Route.</h2><p>Simulated total ₹${quote.total} · ${$('pay').value}. No order was placed.</p><button class="btn" data-do="receipt">Download demo receipt</button><button data-do="shop">Back to the shelf</button>`)
+  panel(`<svg aria-hidden="true" class="receipt" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4"><circle cx="40" cy="40" r="36"/><path pathLength="1" d="M21 40l13 13 25-27" stroke-linecap="round" stroke-linejoin="round"/></svg><small>Demo complete</small><h2 id="title">Thanks for trying Spice Route.</h2><p>Simulated total ₹${quote.total} · ${$('pay').value}. No order was placed.</p><button class="btn" data-do="receipt">Download demo receipt</button><p><a style="display:inline-block;padding:12px 0;color:inherit;font-weight:bold;text-underline-offset:4px" href="https://animesh-shukla.dampchicory512.chatgpt.site/ledgerpulse/#spice-${quote.total}" target="_blank" rel="noopener noreferrer">Trace ₹${quote.total} in LedgerPulse ↗</a></p><button data-do="shop">Back to the shelf</button>`)
   quote=null;previousTotal=0;cart.fill(0);save();break
  case 'shop':dialog.close();location.hash='shop';break
  }

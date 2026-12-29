@@ -4,6 +4,10 @@
 
 Built by **Animesh Shukla** for AI marketing coursework at IILM University.
 
+### Follow a checkout into the accounts
+
+After completing a demo order, choose **Trace in LedgerPulse**. The link carries just the simulated total in a URL fragment. It sends no products, payment choices or customer information to a backend. The [settlement desk](https://animesh-shukla.dampchicory512.chatgpt.site/ledgerpulse/#spice-390) uses that amount to show matched deposits, a higher fee, a missing deposit and an offsetting bank error. Download the three statements to reproduce the reconciliation. No money moves.
+
 ## Build a tasting box
 
 Pick two, three or four snacks and a limit for the whole bag. Each box visits a different region per pack. The builder looks for the widest flavour range first, then the lowest delivered price. **Another mix** cycles through other combinations that fit. If nothing fits, the shop shows the minimum total and lets you decide whether to raise the budget.
