@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="https://d2xsxph8kpxj0f.cloudfront.net/310519663540909458/5bmi393BqpsJVEPKK7mVLb/spice-route-malabar-pepper-cashews-9VPRCL9p3Td5CqYFtdpzcT.webp"><link rel="preload" as="image" href="https://d2xsxph8kpxj0f.cloudfront.net/310519663540909458/5bmi393BqpsJVEPKK7mVLb/spice-route-vidarbha-chilli-mix-4SsZzmAZxwLHGpBgwSYhYi.webp" media="(prefers-reduced-motion: no-preference)"><link rel="preload" as="image" href="https://d2xsxph8kpxj0f.cloudfront.net/310519663540909458/5bmi393BqpsJVEPKK7mVLb/spice-route-kerala-banana-chips-YKaoDSVmLYsXquUaasKgmR.webp" media="(prefers-reduced-motion: no-preference)">
 <title>Spice Route · A snack atlas of India</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}
@@ -57,41 +58,38 @@ dialog::backdrop{background:#1a0a00aa}.details{padding:26px;display:grid;gap:18p
 article .crop img{transition:transform .7s cubic-bezier(.18,.7,.18,1)}
 article:hover .crop img{transform:scale(1.06)}
 }
-</style><style>#film{position:fixed;inset:0;z-index:10000;background:#11120f;color:#ffda19;display:grid;place-items:center;isolation:isolate;overflow:hidden;cursor:pointer;animation:curtain 3.9s cubic-bezier(.55,.05,.32,1) both}
+</style><style>#film{position:fixed;inset:0;z-index:10000;background:#11120f;color:#ffda19;display:grid;place-items:center;isolation:isolate;overflow:hidden;cursor:pointer;contain:strict;--run:2.85s;animation:curtain var(--run) cubic-bezier(.55,.05,.32,1) both}
 #film[hidden]{display:none}#film *{box-sizing:border-box}#film button{position:absolute;bottom:max(24px,5vh);right:5vw;color:inherit;z-index:6;font:600 14px Arial;border:1px solid;border-radius:40px;padding:12px 21px;background:#10100e;cursor:pointer}
-#film:after{content:'';position:absolute;inset:auto 0 0;height:6px;background:currentColor;animation:durationLine 3.55s linear both;transform-origin:left}
+#film:after{content:'';position:absolute;inset:auto 0 0;height:6px;background:currentColor;animation:durationLine var(--run) linear both;transform-origin:left}
 #film .slate{position:absolute;top:5vh;left:5vw;font:700 13px/1.3 monospace;letter-spacing:.12em;z-index:5}
 #film .scene{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
-#film .type{position:absolute;z-index:3;font:800 clamp(58px,12.6vw,240px)/.9 Manrope,Arial,sans-serif;letter-spacing:-.085em;text-align:center;display:block;animation:reelName 3.9s both}
-#film .form{width:min(100vw,104vh);overflow:visible;animation:fold 3.9s both;transform-origin:center}
-#film .form ellipse{transform-box:view-box;transform-origin:center;animation:fan 2.35s cubic-bezier(.3,.73,.35,1) both}
+#film .type{position:absolute;z-index:3;font:800 clamp(58px,12.6vw,240px)/.9 Manrope,Arial,sans-serif;letter-spacing:-.085em;text-align:center;display:block;will-change:transform,opacity;animation:reelName var(--run) both}
 #film .sub{display:block;font:500 clamp(12px,1.3vw,23px)/1.4 monospace;letter-spacing:.1em;margin-top:2rem;text-transform:uppercase}
-#film .frame{position:absolute;inset:0;display:grid;place-items:center;background:#ffda19;color:#12130f;animation:shutter 3.9s both}
-#film .scene img{width:100%;height:100%;object-fit:cover;max-width:none;position:absolute;inset:0;animation:food 3.9s both;filter:brightness(.72)}
-#film .scene img:nth-child(2){animation:slice 3.9s both}
-#film .scene img:nth-child(3){animation:slice2 3.9s both}
-#film .flourish{width:110vw;height:85vh;position:absolute;inset:5vh -5vw;z-index:1;pointer-events:none}
-#film .flourish path{stroke-dasharray:1;stroke-dashoffset:1;animation:traceLine 2s ease-in-out both}
+#film .frame{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper,#ffda19);color:#12130f;will-change:transform;animation:shutter var(--run) both}
+.reelButton{font:600 14px/1.5 Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;padding:6px 0;color:inherit;cursor:pointer}
+#progress{position:fixed;top:0;left:0;background:#7156f5;height:4px;width:100%;transform-origin:left;transform:scaleX(0);z-index:45;pointer-events:none}
+@keyframes durationLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes curtain{0%,83%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,-101%,0)}}
+@keyframes shutter{0%,43%{transform:translate3d(0,101%,0)}61%,100%{transform:translate3d(0,0,0)}}
+@keyframes reelName{0%,46%{opacity:0;transform:translate3d(0,12%,0)}62%,100%{opacity:1;transform:translate3d(0,0,0)}}
+#film .scene img{width:100%;height:100%;object-fit:cover;max-width:none;position:absolute;inset:0;will-change:opacity;animation:none}
+#film.store{--run:3.85s}#film.store .frame{animation-name:shopShutter}#film.store .type{animation-name:shopTitle}
+#film .scene:after{content:"";position:absolute;inset:0;background:#210d013d}
+#film .scene img:nth-child(2){animation:photoIn .28s .65s both}#film .scene img:nth-child(3){animation:photoIn .28s 1.37s both}
+#film .flourish{width:110vw;height:85svh;position:absolute;inset:5vh -5vw;z-index:1;pointer-events:none}
+#film .flourish{animation:routePan 2.3s ease-out both}html.showing-intro .seal,html.showing-intro .ribbon,html.showing-intro .swap{animation-play-state:paused}
 #film.store{background:#852414;color:#fff3cf}#film.store .frame{background:#932812;color:#ffcf5b;z-index:2}
 #film.store .type{font:italic bold clamp(64px,14vw,255px)/.85 Georgia,serif;letter-spacing:-.075em;color:#fff2c7}
 #film .place{position:absolute;font:italic 700 clamp(46px,9.5vw,165px)/1 Georgia;color:#fff5dd;letter-spacing:-.05em;z-index:2;animation:city .87s both;text-align:center;text-shadow:0 3px 32px #211000b3}
 #film .floret{position:absolute;width:min(92vh,92vw);opacity:.23;animation:turn 6s linear infinite}
-.reelButton{font:600 14px/1.5 Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;padding:6px 0;color:inherit;cursor:pointer}
-#progress{position:fixed;top:0;left:0;background:#7156f5;height:4px;width:100%;transform-origin:left;transform:scaleX(0);z-index:45;pointer-events:none}
-@keyframes curtain{0%,88%{clip-path:inset(0)}100%{clip-path:inset(0 0 100%)}}
-@keyframes durationLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes fold{0%{transform:scale(.3) rotate(-60deg)}45%{transform:scale(1.18) rotate(40deg)}65%,100%{transform:scale(4) rotate(120deg)}}
-@keyframes fan{from{transform:rotate(0deg) translateY(0)}to{transform:rotate(var(--a)) translateY(-75px)}}
-@keyframes shutter{0%,47%{clip-path:circle(0% at center)}65%,100%{clip-path:circle(100% at center)}}
-@keyframes reelName{0%,53%{opacity:0;transform:translateY(60px) scale(.82)}67%{opacity:1;transform:translateY(0)}100%{transform:scale(1.045)}}
-@keyframes food{from{transform:scale(1.15)}to{transform:scale(1)}}
-@keyframes slice{0%,15%{clip-path:inset(0 100% 0 0)}25%,100%{clip-path:inset(0)}}
-@keyframes slice2{0%,33%{clip-path:inset(0 0 100% 0)}43%,100%{clip-path:inset(0)}}
-@keyframes traceLine{to{stroke-dashoffset:0}}
 @keyframes city{0%{opacity:0;transform:translateY(25%)}25%,72%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-35%)}}
 @keyframes turn{to{transform:rotate(360deg)}}
+@keyframes shopShutter{0%,54%{transform:translate3d(0,101%,0)}66%,100%{transform:translate3d(0,0,0)}}
+@keyframes shopTitle{0%,55%{opacity:0;transform:translate3d(0,14%,0)}69%,100%{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes photoIn{from{opacity:0}to{opacity:1}}
+@keyframes routePan{0%{opacity:0;transform:translate3d(-12%,0,0)}30%,86%{opacity:.9}100%{opacity:0;transform:translate3d(6%,0,0)}}
 @keyframes arrive{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@keyframes zoomIn{from{opacity:.4;clip-path:inset(0 12% 0 12%)}to{opacity:1;clip-path:inset(0)}}
+@keyframes zoomIn{from{opacity:.4;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:no-preference){
  .animate-in{animation:arrive .68s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--pause,0s)}
  dialog[open]{animation:arrive .28s ease-out}
@@ -100,12 +98,11 @@ article:hover .crop img{transform:scale(1.06)}
  .btn:hover,.solid:hover,.round:hover{transform:translateY(-3px)}.logo:hover svg{transform:rotate(72deg)}
  .seal{animation:stamp 8s ease-in-out infinite alternate}
  .hero .feature img.swap{animation:zoomIn .65s ease both}
- .ribbon{animation:travel 5s linear infinite}
+
  .palette button{transition:transform .25s}.palette button:hover{transform:scale(1.15)}
  #story figure i{transform-origin:left;animation:durationLine .48s ease-out}
  #film button:hover{background:#fff;color:#151515}
 }
-@keyframes travel{to{background-position:48px 0,48px 100%}}
 @keyframes stamp{from{transform:translateX(-50%) rotate(-12deg)}to{transform:translateX(-50%) rotate(9deg)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}#film,.reelButton{display:none!important}}
 @media(max-width:540px){#film .type{font-size:15vw}#film .sub{letter-spacing:.03em;font-size:11px}.reelButton{font-size:13px}}
@@ -617,29 +614,30 @@ progress.id='progress';document.body.append(progress)
 replay.className='reelButton';replay.textContent=storeFront?'Replay the route':'Replay intro'
 document.querySelector(storeFront?'.copy .line':'.intro .actions').append(replay)
 film.id='film';film.hidden=true;film.className=storeFront?'store':'';film.setAttribute('role','dialog');film.setAttribute('aria-label','Silent introduction');film.setAttribute('aria-modal','true')
-const images=storeFront?[0,5,6].map(i=>`<img src="${catalog[i].image}" alt="">`).join(''):''
+const images=[0,5,6].map(i=>`<img decoding="async" fetchpriority="high" src="${catalog[i].image}" alt="">`).join('')
 const cities=['Malabar','Vidarbha','Kerala'].map((v,i)=>`<span class="place" style="animation-delay:${i*.72}s">${v}</span>`).join('')
-const form=Array.from({length:58},(_,i)=>`<ellipse cx="250" cy="250" rx="169" ry="62" style="--a:${i*360/58}deg;animation-delay:${i*.004}s"/>`).join('')
-const art=storeFront?`${images}<svg class="flourish" viewBox="0 0 1000 490" preserveAspectRatio="none"><path d="M0 360 Q130 170 245 283 T475 177 C566 84 565 278 484 175 S680 17 745 188 S870 455 1000 330" fill="none" stroke="#ffda70" stroke-width="4" pathLength="1"/></svg>${cities}`:`<svg viewBox="0 0 500 500" class="form" fill="none" stroke="currentColor" stroke-width="1.2">${form}</svg>`
+const art=`${images}<svg class="flourish" viewBox="0 0 1000 490" preserveAspectRatio="none"><path d="M0 360 Q130 170 245 283 T475 177 C566 84 565 278 484 175 S680 17 745 188 S870 455 1000 330" fill="none" stroke="#ffda70" stroke-width="4" pathLength="1"/></svg>${cities}`
 film.innerHTML=`<span class="slate">${storeFront?'SPICE ROUTE / INDIA':'AS.  /  SELECTED WORK'}</span><div class="scene" aria-hidden="true">${art}</div><div class="frame">${storeFront?'<svg class="floret" viewBox="0 0 60 60">'+document.querySelector('.logo svg').innerHTML+'</svg>':''}<span class="type">${storeFront?'Spice Route':'Animesh<br>Shukla.'}<span class="sub">${storeFront?'A snack atlas of India':'Data analysis · Python · AI'}</span></span></div><button>Skip intro</button>`
 document.body.append(film)
 let timer,back,playing=false
 function finish(){
  if(!playing)return
- playing=false;clearTimeout(timer);film.hidden=true
+ playing=false;clearTimeout(timer);film.hidden=true;document.documentElement.classList.remove("showing-intro")
  if(back)back.focus({preventScroll:true})
 }
 function play(user){
- if(reduce.matches)return
- back=user?replay:null;playing=true;film.hidden=false
+ if(reduce.matches||playing||(!user&&document.hidden))return
+ back=user?replay:null;playing=true;document.documentElement.classList.add("showing-intro");film.hidden=false
  film.querySelector('button').focus({preventScroll:true})
- timer=setTimeout(finish,3930)
+ timer=setTimeout(finish,4200)
 }
+film.addEventListener("animationend",event=>{if(event.target===film&&event.animationName==="curtain")finish()})
+document.addEventListener("visibilitychange",()=>{if(document.hidden)finish()})
 replay.onclick=()=>play(true);film.onclick=finish
 document.addEventListener('keydown',e=>{if(playing&&['Escape','Tab','Enter',' '].includes(e.key)){finish();if(e.key!=='Tab')e.preventDefault()}})
 addEventListener('scroll',()=>{
  progress.style.transform=`scaleX(${Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))})`
- if(playing && back)finish()
+ if(playing && (back||scrollY>1))finish()
 },{passive:true})
 for(const type of ['wheel','touchmove'])addEventListener(type,finish,{passive:true})
 reduce.onchange=finish
