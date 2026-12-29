@@ -59,6 +59,7 @@ article .crop img{transition:transform .7s cubic-bezier(.18,.7,.18,1)}
 article:hover .crop img{transform:scale(1.06)}
 }
 </style><style>#film{position:fixed;inset:0;z-index:10000;background:#11120f;color:#ffda19;display:grid;place-items:center;isolation:isolate;overflow:hidden;cursor:pointer;contain:strict;--run:2.85s;animation:curtain var(--run) cubic-bezier(.55,.05,.32,1) both}
+#film.preparing,#film.preparing:after,#film.preparing *{animation-play-state:paused!important}
 #film[hidden]{display:none}#film *{box-sizing:border-box}#film button{position:absolute;bottom:max(24px,5vh);right:5vw;color:inherit;z-index:6;font:600 14px Arial;border:1px solid;border-radius:40px;padding:12px 21px;background:#10100e;cursor:pointer}
 #film:after{content:'';position:absolute;inset:auto 0 0;height:6px;background:currentColor;animation:durationLine var(--run) linear both;transform-origin:left}
 #film .slate{position:absolute;top:5vh;left:5vw;font:700 13px/1.3 monospace;letter-spacing:.12em;z-index:5}
@@ -619,17 +620,35 @@ const cities=['Malabar','Vidarbha','Kerala'].map((v,i)=>`<span class="place" sty
 const art=`${images}<svg class="flourish" viewBox="0 0 1000 490" preserveAspectRatio="none"><path d="M0 360 Q130 170 245 283 T475 177 C566 84 565 278 484 175 S680 17 745 188 S870 455 1000 330" fill="none" stroke="#ffda70" stroke-width="4" pathLength="1"/></svg>${cities}`
 film.innerHTML=`<span class="slate">${storeFront?'SPICE ROUTE / INDIA':'AS.  /  SELECTED WORK'}</span><div class="scene" aria-hidden="true">${art}</div><div class="frame">${storeFront?'<svg class="floret" viewBox="0 0 60 60">'+document.querySelector('.logo svg').innerHTML+'</svg>':''}<span class="type">${storeFront?'Spice Route':'Animesh<br>Shukla.'}<span class="sub">${storeFront?'A snack atlas of India':'Data analysis · Python · AI'}</span></span></div><button>Skip intro</button>`
 document.body.append(film)
-let timer,back,playing=false
+let timer,back,playing=false,sequence=0,raf=0
 function finish(){
  if(!playing)return
- playing=false;clearTimeout(timer);film.hidden=true;document.documentElement.classList.remove("showing-intro")
+ playing=false;sequence++;cancelAnimationFrame(raf);clearTimeout(timer)
+ film.hidden=true;film.classList.remove('preparing');document.documentElement.classList.remove("showing-intro")
  if(back)back.focus({preventScroll:true})
 }
 function play(user){
  if(reduce.matches||playing||(!user&&document.hidden))return
+ const current=++sequence
+ film.classList.add('preparing')
  back=user?replay:null;playing=true;document.documentElement.classList.add("showing-intro");film.hidden=false
  film.querySelector('button').focus({preventScroll:true})
- timer=setTimeout(finish,4200)
+ // Hold the initial frame while the browser prepares its layers. Skip is live throughout.
+ let frames=0,decoded=false
+ function ready(){decoded=true}
+ // Preloaded photos can still be decoding when playback starts.
+ const photos=Array.from(film.querySelectorAll('img'),img=>img.decode?.().catch(()=>{}))
+ Promise.race([Promise.all(photos),new Promise(r=>setTimeout(r,220))]).then(ready)
+ const warm=()=>{
+  if(!playing||current!==sequence)return
+  if(document.hidden||reduce.matches){finish();return}
+  if(++frames<3||!decoded){raf=requestAnimationFrame(warm);return}
+  film.classList.remove('preparing')
+  clearTimeout(timer)
+  timer=setTimeout(finish,4200)
+ }
+ timer=setTimeout(finish,4650)
+ raf=requestAnimationFrame(warm)
 }
 film.addEventListener("animationend",event=>{if(event.target===film&&event.animationName==="curtain")finish()})
 document.addEventListener("visibilitychange",()=>{if(document.hidden)finish()})
