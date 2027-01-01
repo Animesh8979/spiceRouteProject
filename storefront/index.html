@@ -488,10 +488,14 @@ function downloadReceipt(){
  document.body.append(link);link.click();link.remove()
  setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
-function save(){
+let persisted,memoryOnly=false
+function refreshBag(){
  undo=null;rotation=0;drawLimit();showMix();updateTray()
  $('bag').textContent=`Bag (${cart.reduce((a,b)=>a+b,0)})`
- try{localStorage.setItem(key,JSON.stringify(cart))}catch{}
+ }
+function save(){
+ quote=null;requestNo++;refreshBag()
+ try{persisted=JSON.stringify(cart);localStorage.setItem(key,persisted);memoryOnly=false}catch{memoryOnly=true}
 }
 function showFeature(){
  const p=catalog[spot]
@@ -533,25 +537,42 @@ function match(){
  detail(p,`${p.profile} · lowest price within ₹${max}`)
 }
 const total=()=>cart.reduce((sum,n,i)=>sum+n*catalog[i].price,0)
-let quote,requestNo=0
+let quote,requestNo=0,checkedAt=0
+function syncCart(){
+ if(memoryOnly)return false
+ let latest
+ try{latest=localStorage.getItem(key)}catch{memoryOnly=true;return false}
+ if(latest===persisted)return false
+ let next=null
+ try{next=JSON.parse(latest)}catch{}
+ cart=Array.isArray(next)&&next.length===catalog.length&&next.every(n=>Number.isInteger(n)&&n>=0&&n<=20)?next:Array(catalog.length).fill(0)
+ persisted=latest
+ quote=null;requestNo++;refreshBag()
+ if(dialog.open)bag('Your bag changed in another tab. Check the quantities before continuing.')
+ else announce('Bag updated in another tab')
+ return true
+}
+window.addEventListener?.('storage',e=>{if(e.key===key||e.key===null)syncCart()})
 dialog.addEventListener('close',()=>{if(!dialog.open)requestNo++})
 async function checkout(){
+ if(syncCart())return
+ quote=null
  const request=++requestNo
  function pending(){return request===requestNo&&dialog.open&&$('title')?.textContent==='Checking prices…'}
  const snapshot=cart.join(',')
  panel('<small>Demo checkout</small><h2 id="title">Checking prices…</h2>')
  try{
-  const res=await fetch('/api/spice-route?qty='+snapshot)
+  const res=await fetch('/api/spice-route?qty='+snapshot,{cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(9000)})
   const result=await res.json()
-  if(!pending())return
+  if(!pending()||syncCart())return
   if(!res.ok||snapshot!==cart.join(',')||!verifiedQuote(catalog,cart,result))throw Error()
-  quote=result
+  quote=result;checkedAt=Date.now()
   panel(`<small>Simulation only</small><h2 id="title">Review your box</h2>`+
   result.lines.map(x=>`<div class="line rule"><span>${x.qty} × ${catalog[x.id].name}</span>₹${x.total}</div>`).join('')+
   `<div class="line rule">Delivery <span>${result.shipping?'₹'+result.shipping:'Free'}</span></div><b class="line">Total <span>₹${result.total}</span></b>
-  <p>No money or personal details are collected. This clears your demo bag.</p><label>Simulated payment<select id="pay"><option>Cash on delivery</option><option>UPI</option><option>Card</option></select></label><button class="btn" data-do="finish">Complete demo</button><button data-do="bag">Edit bag</button>`)
+  <p>Prices hold for 5 minutes. Completing the demo clears this bag. No payment is collected.</p><label>Simulated payment<select id="pay"><option>Cash on delivery</option><option>UPI</option><option>Card</option></select></label><button class="btn" data-do="finish">Complete demo</button><button data-do="bag">Edit bag</button>`)
  }catch{
-  if(pending())panel('<small>Checkout</small><h2 id="title">Could not verify prices</h2><p>Your bag is saved. Reconnect and try again.</p><button class="btn" data-do="bag">Return to bag</button>')
+  if(pending())panel('<small>Checkout</small><h2 id="title">Could not verify prices</h2><p>Your items are still here. Reconnect and try again.</p><button class="btn" data-do="bag">Return to bag</button>')
  }
 }
 const calm=matchMedia('(prefers-reduced-motion: reduce)')
@@ -622,7 +643,7 @@ function groupOrder(){
  }
  people.onchange=editors;editors()
 }
-function bag(){
+function bag(message=''){
  const undoAction=undo?'<div class="line" id="undoMix"><span role="status">Tasting box added</span><button data-do="undoMix">Undo</button></div>':''
  const rows=cart.map((n,i)=>{
   if(!n)return ''
@@ -642,7 +663,7 @@ function bag(){
  const summary=total()?`${undoAction}${rows}
   <b class="line rule">Subtotal <span>${rupees(total())}</span></b>
   ${shippingMeter()}<button data-do="divide" style="display:block;width:100%;font-weight:700;border:1px solid;border-radius:24px;padding:12px;margin:16px 0">Split the bag with friends</button><button class="btn" data-do="checkout">Review demo order</button>`:'<p>Your bag is empty.</p>'
- panel(`<small>Demo checkout</small><h2 id="title">Your bag</h2>${summary}<button data-do="shop">Continue shopping</button>`)
+ panel(`<small>Demo checkout</small><h2 id="title">Your bag</h2>${message?'<p role="status">'+message+'</p>':''}${memoryOnly?'<p>Storage unavailable. Keep this tab open to retain your bag.</p>':''}${summary}<button data-do="shop">Continue shopping</button>`)
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button')
@@ -654,6 +675,7 @@ document.addEventListener('click',e=>{
   rotation=0;showMix();return
  }
  const i=+b.dataset.id
+ if(['add','less','more','mix','undoMix','finish','checkout'].includes(b.dataset.do)&&syncCart())return
  switch(b.dataset.do){
  case 'clearPicks':clearPicks();showMix();break
  case 'shuffle':rotation++;showMix();break
@@ -679,6 +701,7 @@ document.addEventListener('click',e=>{
   break
  case 'checkout':checkout();break
  case 'finish':
+  if(Date.now()<checkedAt||Date.now()-checkedAt>=300000){quote=null;bag('Prices expired. Review your order again to refresh the quote.');break}
   if(!verifiedQuote(catalog,cart,quote)){bag();break}
   receipt=receiptText(catalog,quote,$('pay').value)
   panel(`<svg aria-hidden="true" class="receipt" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4"><circle cx="40" cy="40" r="36"/><path pathLength="1" d="M21 40l13 13 25-27" stroke-linecap="round" stroke-linejoin="round"/></svg><small>Demo complete</small><h2 id="title">Thanks for trying Spice Route.</h2><p>Simulated total ₹${quote.total} · ${$('pay').value}. No order was placed.</p><button class="btn" data-do="receipt">Download demo receipt</button><p><a style="display:inline-block;padding:12px 0;color:inherit;font-weight:bold;text-underline-offset:4px" href="https://animesh-shukla.dampchicory512.chatgpt.site/ledgerpulse/#spice-${quote.total}" target="_blank" rel="noopener noreferrer">Trace ₹${quote.total} in LedgerPulse ↗</a></p><button data-do="shop">Back to the shelf</button>`)
@@ -701,6 +724,7 @@ if(typeof location!=='undefined'){
   copy.textContent=qty+' × '+product.name+' · '+rupees(qty*product.price)+' before delivery'
   add.textContent='Add to my bag';add.className='btn'
   add.onclick=()=>{
+   if(syncCart())return
    if(cart[6]+qty>20){announce('Limit of 20 per snack');return}
    cart[6]+=qty;save();offer.remove();bag()
   }

@@ -32,12 +32,13 @@ function shop(saved,fetch){
   getElementById:el,querySelector:el,querySelectorAll:()=>[],
   addEventListener(event,fn){this[event]=fn}
  }
- const env={document,fetch,window:{},matchMedia:()=>({matches:true}),
+ let now=100
+ const env={document,fetch,Date:{now:()=>now},window:{},matchMedia:()=>({matches:true}),
   localStorage:{getItem:()=>JSON.stringify(saved),setItem:(_,json)=>saved=JSON.parse(json)}
  }
  const state=runInNewContext(scripts[0]+
   '\n;({catalog,divideBill,calculateBag,verifiedQuote,tastingBoxes,checkout,receiptText,bag,get receipt(){return receipt}})',env)
- return {...state,el,saved:()=>saved,download:()=>state.receipt,
+ return {...state,el,advance:ms=>now+=ms,other:items=>saved=items,saved:()=>saved,download:()=>state.receipt,
   press:dataset=>document.click({target:{closest:()=>({dataset})}})}
 }
 
@@ -186,6 +187,22 @@ test('completing a verified demo saves a local itemised receipt and empties the 
  assert.match(s.download(),/2 × Kerala Banana Chips @ ₹175 = ₹350/)
  assert.match(s.download(),/Total +₹390/)
  assert.match(s.download(),/No payment or order was processed/)
+})
+
+test('an expired quote and another tab changing quantities both block completion',async()=>{
+ const initial=[0,1,0,0,0,0,0,0], other=[1,1,0,0,0,0,0,0]
+ const s=shop(initial,async()=>({ok:true,json:async()=>server(initial)}))
+ await s.checkout()
+ s.advance(300000)
+ s.press({do:'finish'})
+ assert.match(s.el('panel').innerHTML,/expired/)
+ assert.deepEqual(s.saved(),initial)
+ await s.checkout()
+ s.other(other)
+ s.press({do:'finish'})
+ assert.match(s.el('panel').innerHTML,/another tab/)
+ assert.deepEqual(s.saved(),other)
+ assert.equal(s.download(),'')
 })
 
 test('server rejects malformed or empty quantities',()=>{

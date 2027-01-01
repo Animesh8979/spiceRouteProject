@@ -2,6 +2,12 @@
 
 **[Open the storefront](https://animesh-shukla.dampchicory512.chatgpt.site/spice-route/)** · [Source](storefront/index.html) · [Portfolio](https://animesh-shukla.dampchicory512.chatgpt.site/)
 
+### When two tabs disagree
+
+Open [the shop](https://animesh-shukla.dampchicory512.chatgpt.site/spice-route/#shop) in two tabs. Review an order in one, then change a quantity in the other. The review returns to the latest bag and requires a fresh price check. A verified quote expires after five minutes. A failed check preserves the items.
+
+Run `node --test storefront/checkout.test.mjs`. The checks cover price mismatches, stale replies, expired quotes and changed quantities before completion. Local storage provides best-effort synchronization, not a transactional order database. No payment, customer record or purchase leaves the browser.
+
 Built by **Animesh Shukla** for AI marketing coursework at IILM University.
 
 ## Build a box around a favourite
