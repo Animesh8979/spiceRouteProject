@@ -2,6 +2,19 @@
 
 **[Open the storefront](https://animesh-shukla.dampchicory512.chatgpt.site/spice-route/)** · [Source](storefront/index.html) · [Portfolio](https://animesh-shukla.dampchicory512.chatgpt.site/)
 
+### Reopen a bag and get a fresh quote
+
+Save a tasting box, change the quantities and restore your copy. The saved record contains eight quantities. Price, delivery, receipt and mock payment details are excluded. Restore replaces the local bag and runs a new price check before completion. Completing a demo keeps the saved copy until you delete or replace it.
+
+Open [Saved work](https://animesh-shukla.dampchicory512.chatgpt.site/spice-route/#saved) on the hosted demo. Sign in with ChatGPT before starting. The public demo stays available to guests. Each signed-in visitor has one optional copy for this project. A stale edit from another tab cannot overwrite a newer save. You can download or delete your copy.
+
+The hosted application uses a [project-specific validator](storefront/checkpoint.mjs) and stores account-scoped data in D1. The local workbench runs without access to hosted identities or user records. To check a downloaded file offline, run the following commands from this repository. They check consistency, not authorship.
+
+```sh
+node --test storefront/checkpoint.test.mjs
+node storefront/check-save.mjs spice-route-save.json
+```
+
 ### When two tabs disagree
 
 Open [the shop](https://animesh-shukla.dampchicory512.chatgpt.site/spice-route/#shop) in two tabs. Review an order in one, then change a quantity in the other. The review returns to the latest bag and requires a fresh price check. A verified quote expires after five minutes. A failed check preserves the items.
