@@ -4,6 +4,14 @@
 
 Built by **Animesh Shukla** for AI marketing coursework at IILM University.
 
+## One bag, three people
+
+[Try a group order](https://animesh-shukla.dampchicory512.chatgpt.site/spice-route/?packs=1#shop). Add a ₹175 pack of banana chips to an empty bag, choose **Split the bag with friends**, set three people and assign the chips to person two. The ₹40 delivery fee splits into ₹13.34, ₹13.33 and ₹13.33. The second person owes ₹188.33. Together the three amounts come to exactly ₹215.
+
+Shared items and delivery are pooled before rounding once in integer paise. The first diners take any spare paise. Splitting a bill changes neither the saved bag nor the server’s checkout quote. No payment or contact details are collected.
+
+Run `node --test storefront/checkout.test.mjs`. The group checks exercise 448 two-pack combinations across group sizes two through eight, with and without free delivery.
+
 ### Follow a checkout into the accounts
 
 After completing a demo order, choose **Trace in LedgerPulse**. The link carries just the simulated total in a URL fragment. It sends no products, payment choices or customer information to a backend. The [settlement desk](https://animesh-shukla.dampchicory512.chatgpt.site/ledgerpulse/#spice-390) uses that amount to show matched deposits, a higher fee, a missing deposit and an offsetting bank error. Download the three statements to reproduce the reconciliation. No money moves.

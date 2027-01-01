@@ -541,6 +541,52 @@ function shippingMeter(){
  previousTotal=due
  return `<div role="status" class="shipping">${due>=500?'Free delivery unlocked':'₹'+(500-due)+' more for free delivery · otherwise ₹40'}<div class="rail"><i style="--from:${before};--to:${Math.min(1,due/500)}"></i></div></div>`
 }
+// Combine all shared amounts before allocating spare paise, once per bill.
+function divideBill(bill, people, assignments) {
+ if(!Number.isInteger(people)||people<2||people>8)throw Error('Choose 2 to 8 people.')
+ const personal=Array(people).fill(0)
+ let common=bill.shipping*100
+ for(const line of bill.lines){
+  const person=assignments[line.id]??0
+  if(!Number.isInteger(person)||person<0||person>people)throw Error('Invalid diner')
+  if(person===0)common+=line.total*100
+  else personal[person-1]+=line.total*100
+ }
+ const shares=personal.map((own,i)=>{
+  const shared=Math.floor(common/people)+Number(i<common%people)
+  return {own,shared,due:own+shared}
+ })
+ if(shares.reduce((n,x)=>n+x.due,0)!==bill.total*100)throw Error('Bill does not balance')
+ return shares
+}
+function groupOrder(){
+ const bill=calculateBag(catalog,cart)
+ if(!bill.lines.length)return bag()
+ const amount=n=>'₹'+(n/100).toFixed(2)
+ panel('<small>Group order · demo</small><h2 id="title">Split the bag</h2>'+
+  '<label>People sharing<select id="people">'+[2,3,4,5,6,7,8].map(n=>'<option>'+n+'</option>').join('')+'</select></label>'+
+  '<p>Assign each snack to one person or share it equally. Everyone splits delivery. Any spare paise go to the first people listed.</p>'+
+  '<div id="portions"></div><div class="rule" id="shares" aria-live="polite"></div>'+
+  '<button class="btn" data-do="bag">Back to bag</button>')
+ const assignments=[]
+ const people=$('people')
+ function update(){
+  const split=divideBill(bill,+people.value,assignments)
+  $('shares').innerHTML='<small>Due per person · delivery '+rupees(bill.shipping)+'</small>'+
+   split.map((v,i)=>'<div class="line rule"><div>Person '+(i+1)+'<br><small>'+amount(v.own)+' own + '+amount(v.shared)+' shared</small></div><b>'+amount(v.due)+'</b></div>').join('')+
+   '<div class="line rule"><b>Bag total</b><b>'+amount(bill.total*100)+'</b></div>'
+ }
+ function editors(){
+  $('portions').innerHTML=bill.lines.map(row=>{
+   if(assignments[row.id]>+people.value)assignments[row.id]=0
+   return '<label>'+row.qty+' × '+catalog[row.id].name+' · '+rupees(row.total)+'<select id="guest'+row.id+'">'+
+    Array.from({length:+people.value+1},(_,i)=>'<option value="'+i+'" '+(assignments[row.id]===i?'selected':'')+'>'+(i?'Person '+i:'Everyone')+'</option>').join('')+'</select></label>'
+  }).join('')
+  for(const row of bill.lines)$('guest'+row.id).onchange=e=>{assignments[row.id]=+e.target.value;update()}
+  update()
+ }
+ people.onchange=editors;editors()
+}
 function bag(){
  const undoAction=undo?'<div class="line" id="undoMix"><span role="status">Tasting box added</span><button data-do="undoMix">Undo</button></div>':''
  const rows=cart.map((n,i)=>{
@@ -560,7 +606,7 @@ function bag(){
  }).join('')
  const summary=total()?`${undoAction}${rows}
   <b class="line rule">Subtotal <span>${rupees(total())}</span></b>
-  ${shippingMeter()}<button class="btn" data-do="checkout">Review demo order</button>`:'<p>Your bag is empty.</p>'
+  ${shippingMeter()}<button data-do="divide" style="display:block;width:100%;font-weight:700;border:1px solid;border-radius:24px;padding:12px;margin:16px 0">Split the bag with friends</button><button class="btn" data-do="checkout">Review demo order</button>`:'<p>Your bag is empty.</p>'
  panel(`<small>Demo checkout</small><h2 id="title">Your bag</h2>${summary}<button data-do="shop">Continue shopping</button>`)
 }
 document.addEventListener('click',e=>{
@@ -584,6 +630,7 @@ document.addEventListener('click',e=>{
  case 'detail':detail(catalog[i]);break
  case 'quiz':quiz();break
  case 'match':match();break
+ case 'divide':groupOrder();break
  case 'bag':bag();break
  case 'add':
   if(cart[i]===20){if(dialog.open)dialog.close();announce('Limit of 20 per snack');break}
@@ -607,6 +654,23 @@ $('close').onclick=()=>dialog.close()
 $('search').oninput=render
 $('sort').onchange=render
 startBoxes();save();showFeature();render()
+// A portfolio preview must never silently replace the shopper's bag.
+if(typeof location!=='undefined'){
+ const packs=new URLSearchParams(location.search).get('packs')
+ if(/^[1-4]$/.test(packs)){
+  const offer=document.createElement('div')
+  offer.className='line rule'
+  const product=catalog[6], qty=Number(packs)
+  const copy=document.createElement('b'),add=document.createElement('button')
+  copy.textContent=qty+' × '+product.name+' · '+rupees(qty*product.price)+' before delivery'
+  add.textContent='Add to my bag';add.className='btn'
+  add.onclick=()=>{
+   if(cart[6]+qty>20){announce('Limit of 20 per snack');return}
+   cart[6]+=qty;save();offer.remove();bag()
+  }
+  offer.append(copy,add);$('shop').prepend(offer)
+ }
+}
 
 </script><script>(function(){
 const storeFront=!!document.querySelector('#photo'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
@@ -683,5 +747,3 @@ if(storeFront){
  },6500)
 }
 })()</script></body></html>
-
-

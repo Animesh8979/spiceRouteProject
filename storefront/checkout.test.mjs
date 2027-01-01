@@ -36,10 +36,27 @@ function shop(saved,fetch){
   localStorage:{getItem:()=>JSON.stringify(saved),setItem:(_,json)=>saved=JSON.parse(json)}
  }
  const state=runInNewContext(scripts[0]+
-  '\n;({catalog,calculateBag,verifiedQuote,tastingBoxes,checkout,receiptText,bag,get receipt(){return receipt}})',env)
+  '\n;({catalog,divideBill,calculateBag,verifiedQuote,tastingBoxes,checkout,receiptText,bag,get receipt(){return receipt}})',env)
  return {...state,el,saved:()=>saved,download:()=>state.receipt,
   press:dataset=>document.click({target:{closest:()=>({dataset})}})}
 }
+
+test('personal items and shared delivery balance to the paisa for every group size',()=>{
+ const {divideBill,calculateBag,catalog}=shop(empty())
+ for(let i=0;i<8;i++)for(let j=0;j<8;j++)for(let n=2;n<=8;n++){
+  const quantities=empty()
+  quantities[i]++;quantities[j]++
+  const bag=calculateBag(catalog,quantities)
+  const assigned=[];assigned[i]=2
+  const shares=divideBill(bag,n,assigned)
+  assert.equal(shares[1].own,catalog[i].price*quantities[i]*100)
+  assert.equal(shares.reduce((a,x)=>a+x.due,0),bag.total*100)
+  assert.ok(shares[0].shared-shares.at(-1).shared<=1)
+ }
+ const bill=calculateBag(catalog,[1,...empty().slice(1)])
+ assert.throws(()=>divideBill(bill,1,[]))
+ assert.throws(()=>divideBill(bill,3,[4]))
+})
 
 test('both page scripts compile, with one set of controls and no duplicate IDs',()=>{
  assert.equal(scripts.length,2)
