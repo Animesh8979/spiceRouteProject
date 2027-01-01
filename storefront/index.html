@@ -126,6 +126,15 @@ article:hover .crop img{transform:scale(1.06)}
 #tasting small {color:#ffcf69;letter-spacing:.14em}
 #tasting h2 {font:italic clamp(42px,4.6vw,92px)/1.04 Georgia,serif;letter-spacing:-.055em;margin:6px 0 14px}
 .build p {max-width:37ch}
+#preferences{margin:18px 0 0;grid-column:1/-1;border-block:1px solid #ffe9a858;padding:12px 0;max-width:36rem}
+#preferences summary{cursor:pointer;font-weight:700}
+#preferences p{font-size:15px;line-height:1.5}
+#preferences label{display:flex;align-items:center;gap:9px;justify-content:space-between;margin:10px 0;font-size:15px}
+#preferences select{border:1px solid #ffe9a894;color:inherit;background:transparent;border-radius:18px;font:inherit;padding:8px}
+#preferences option{background:#fff5d8;color:var(--ink)}
+#preferences label:has([data-state="include"]){color:#ffe093}
+#preferences button{text-decoration:underline;text-underline-offset:3px;font-weight:bold}
+#mixCount{font-weight:700;color:#ffe093;font-size:15px;grid-column:1/-1}
 #already:not(:empty) {font-size:.92rem;margin-top:10px;color:#ffdd97}
 .boxControls,.packOptions,.pick,.boxActions,.shuffle {display:flex;align-items:center}
 .boxControls {gap:1rem;margin-top:24px;flex-wrap:wrap;align-items:end}
@@ -237,7 +246,10 @@ body:has(#bagTray:not([hidden])) #alert {bottom:96px}
       </fieldset>
       <label>Budget limit<select id="boxLimit"></select></label>
     </div>
-    <p id="already"></p>
+    <details id="preferences"><summary>Pick favourites or leave snacks out</summary>
+    <p>Applies to this box only. Snacks already in your bag stay there. Check ingredient notes separately.</p>
+    <div id="preferenceList"></div><button data-do="clearPicks">Clear choices</button></details>
+    <p id="mixCount" role="status"></p><p id="already"></p>
   </div>
   <div class="selection">
     <div id="choices"></div>
@@ -353,10 +365,12 @@ function verifiedQuote(items,quantities,q){
   &&expected.lines.length===q.lines.length
   &&expected.lines.every((p,i)=>['id','price','qty','total'].every(k=>p[k]===q.lines[i]?.[k]))
 }
-function tastingBoxes(items,quantities,count){
+function tastingBoxes(items,quantities,count,choices=[]){
+ const required=items.filter(p=>choices[p.id]==='include')
  const boxes=[]
  function choose(start,picks){
   if(picks.length===count){
+   if(!required.every(p=>picks.includes(p)))return
    const next=quantities.slice()
    for(const p of picks)next[p.id]++
    const quote=calculateBag(items,next)
@@ -369,7 +383,7 @@ function tastingBoxes(items,quantities,count){
   }
   for(let i=start;i<=items.length-(count-picks.length);i++){
    const item=items[i]
-   if(quantities[item.id]===20||picks.some(p=>p.region===item.region))continue
+   if(choices[item.id]==='omit'||quantities[item.id]===20||picks.some(p=>p.region===item.region))continue
    choose(i+1,[...picks,item])
   }
  }
@@ -395,16 +409,37 @@ function drawLimit(){
  for(let p=nextLimit(total()+375);p<=total()+2050;p+=250)values.add(p)
  limit.innerHTML=[...values].sort((a,b)=>a-b).map(v=>`<option value="${v}"${v===cap?' selected':''}>${rupees(v)}</option>`).join('')
 }
+const choicesById=[]
+function clearPicks(){
+ choicesById.length=0;rotation=0
+ $('preferenceList').innerHTML=catalog.map(p=>'<label>'+p.name+
+  '<select id="choice'+p.id+'"><option value="any">Any</option><option value="include">Include</option><option value="omit">Leave out</option></select></label>').join('')
+ for(const p of catalog){
+  const el=$('choice'+p.id)
+  el.onchange=()=>{choicesById[p.id]=el.dataset.state=el.value;rotation=0;showMix()}
+ }
+}
 function showMix(){
- const mixes=tastingBoxes(catalog,cart,size)
+ const mixes=tastingBoxes(catalog,cart,size,choicesById)
  const matches=mixes.filter(m=>m.quote.total<=Number(limit.value))
  const add=$('addMix'),another=document.querySelector('[data-do="shuffle"]')
  const selection=$('choices')
  const count=cart.reduce((sum,n)=>sum+n,0)
  $('already').textContent=count?`In bag · ${count} ${count===1?'pack':'packs'} · ${rupees(total())} before delivery`:''
+ $('mixCount').textContent=matches.length+' of '+mixes.length+' possible boxes within budget'
  another.hidden=matches.length<2
  currentMix=matches[rotation%matches.length]
  if(!currentMix){
+  if(!mixes.length&&choicesById.some(v=>v&&v!=='any')){
+   const pinned=catalog.filter(p=>choicesById[p.id]==='include')
+   const limitHit=pinned.find(p=>cart[p.id]>=20)
+   selection.innerHTML='<p class="noMix">No box fits those choices.</p>'
+   $('boxInfo').textContent=limitHit?limitHit.name+' is already at the bag limit.':
+     pinned.length>size?'You chose '+pinned.length+' favourites for '+size+' spots. Increase the size or keep fewer favourites.':
+     'Allow more snacks or choose fewer packs. Each box needs different regions.'
+   add.textContent='Clear choices';add.dataset.do='clearPicks'
+   return
+  }
   const needed=mixes.length?Math.min(...mixes.map(m=>m.quote.total)):0
   selection.innerHTML=`<p class="noMix">${needed?'That mix is over budget.':'Too many packs in the bag for this mix.'}</p>`
   $('boxInfo').textContent=needed?`The lowest total for ${size} more packs is ${rupees(needed)}, including delivery.`:'Remove packs from your bag or choose a smaller box.'
@@ -430,7 +465,7 @@ function updateTray(){
  tray.setAttribute('aria-label',`View bag, subtotal ${rupees(total())}`)
 }
 function startBoxes(){
- drawLimit()
+ clearPicks();drawLimit()
  showMix()
  limit.addEventListener('change',()=>{rotation=0;showMix()})
  if('IntersectionObserver' in window){
@@ -620,6 +655,7 @@ document.addEventListener('click',e=>{
  }
  const i=+b.dataset.id
  switch(b.dataset.do){
+ case 'clearPicks':clearPicks();showMix();break
  case 'shuffle':rotation++;showMix();break
  case 'expand':limit.value=b.dataset.limit;rotation=0;showMix();break
  case 'mix':addTastingBox();break

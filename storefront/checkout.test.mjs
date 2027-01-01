@@ -41,6 +41,22 @@ function shop(saved,fetch){
   press:dataset=>document.click({target:{closest:()=>({dataset})}})}
 }
 
+test('tasting box constraints agree with exhaustive unconstrained enumeration',()=>{
+ const {catalog,tastingBoxes}=shop(empty())
+ const bag=empty()
+ for(const n of [2,3,4]){
+  const all=tastingBoxes(catalog,bag,n)
+  for(let a=0;a<8;a++)for(let b=0;b<8;b++)if(a!==b){
+    const choices=[];choices[a]='include';choices[b]='omit'
+    const wanted=all.filter(x=>x.next[a]&&!x.next[b])
+    assert.deepEqual(structuredClone(tastingBoxes(catalog,bag,n,choices)),structuredClone(wanted))
+  }
+ }
+ assert.equal(tastingBoxes(catalog,bag,2,['include','include','include']).length,0)
+ bag[1]=20
+ assert.equal(tastingBoxes(catalog,bag,4,['any','include']).length,0)
+})
+
 test('personal items and shared delivery balance to the paisa for every group size',()=>{
  const {divideBill,calculateBag,catalog}=shop(empty())
  for(let i=0;i<8;i++)for(let j=0;j<8;j++)for(let n=2;n<=8;n++){

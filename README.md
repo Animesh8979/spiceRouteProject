@@ -4,6 +4,14 @@
 
 Built by **Animesh Shukla** for AI marketing coursework at IILM University.
 
+## Build a box around a favourite
+
+[Open the tasting box](https://animesh-shukla.dampchicory512.chatgpt.site/spice-route/#tasting). Pick three packs and a ₹1,000 budget. Include Kerala Banana Chips and leave out Malabar Pepper Cashews. With an empty bag the solver finds ten options. Each respects the region rule, quantity limits and delivered budget.
+
+The solver enumerates feasible combinations before ranking them by flavour variety and cost. The suggested mix includes delivery and any existing bag in its budget. If no mix fits, the storefront distinguishes conflicting choices from a budget shortfall. Preferences apply only to new box suggestions. They do not change saved items or certify dietary safety.
+
+Run `node --test storefront/checkout.test.mjs`. Across all 168 combinations of box size, one required snack and one excluded snack, the constrained results must equal exhaustive enumeration followed by filtering.
+
 ## One bag, three people
 
 [Try a group order](https://animesh-shukla.dampchicory512.chatgpt.site/spice-route/?packs=1#shop). Add a ₹175 pack of banana chips to an empty bag, choose **Split the bag with friends**, set three people and assign the chips to person two. The ₹40 delivery fee splits into ₹13.34, ₹13.33 and ₹13.33. The second person owes ₹188.33. Together the three amounts come to exactly ₹215.
